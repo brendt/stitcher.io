@@ -25,7 +25,6 @@ $state = match (true) {
 $wrongMessages = [
     'Ho ho… nee. Probeer opnieuw!',
     'De elfjes schudden hun hoofd. Net niet!',
-    'Rudolphs neus knippert rood: fout!',
     'Brrr, ijskoud! Probeer opnieuw!',
     'Nee hoor! De Kerstman heeft die doorgestreept.',
 ];
@@ -148,7 +147,7 @@ $ornamentClass = static fn (int $i): string => match (true) {
 
                 <details :if="$riddle->hint && $showHint" class="group rounded-xl bg-amber-100 px-4 py-2 text-amber-900" open>
                     <summary class="cursor-pointer list-none font-semibold">
-                        🦌 Rudolph fluistert een hint…
+                        💡 Een kleine hint…
                     </summary>
                     <p class="mt-1">{{ $riddle->hint }}</p>
                 </details>
