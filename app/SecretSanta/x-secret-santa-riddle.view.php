@@ -167,16 +167,9 @@ $ornamentClass = static fn (int $i): string => match (true) {
     <div :else class="candy-cane flex min-h-0 grow flex-col rounded-[2rem] p-2 shadow-2xl shadow-black/50" :class="$solved ? 'animate-unwrap' : ''">
         <div class="relative flex min-h-0 grow flex-col items-center justify-center overflow-y-auto overscroll-contain rounded-[1.6rem] bg-cream px-5 py-10 text-center text-night-900">
             <div class="text-7xl animate-bob">🎁</div>
-            <h2 class="mt-4 font-festive text-5xl leading-tight text-red-700">
-                Het is je gelukt!
+            <h2 class="mt-4 font-festive text-6xl leading-tight text-red-700">
+                Het is gelukt!
             </h2>
-            <p class="mt-4 text-lg font-medium leading-relaxed">
-                Elk raadsel opgelost, elk woord gevonden. Je cadeau wacht op je…
-            </p>
-            <p class="mt-4 rounded-xl bg-pine-800 px-4 py-3 font-semibold text-cream">
-                🎄 Kijk onder de kerstboom! 🎄
-            </p>
-            <p class="mt-6 text-sm text-night-800/60">Vrolijk kerstfeest van je Secret Santa ❤️</p>
         </div>
     </div>
 
