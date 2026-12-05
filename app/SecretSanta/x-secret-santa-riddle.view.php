@@ -101,11 +101,12 @@ $ornamentClass = static fn (int $i): string => match (true) {
                 <!-- The input is invisible and laid over the tiles, which mirror what's typed, see `secret-santa.entrypoint.ts` -->
                 <label class="relative block cursor-text">
                     <span class="sr-only">Jouw antwoord</span>
-                    <span data-tiles class="flex flex-wrap justify-center gap-1.5" aria-hidden="true">
+                    <!-- Tiles always stay on one row, long answers get narrower tiles, with letters scaled to the tile's width -->
+                    <span data-tiles class="flex justify-center @container" :class="$riddle->length() > 8 ? 'gap-1' : 'gap-1.5'" aria-hidden="true">
                         <span
                             :foreach="range(1, $riddle->length()) as $_"
                             data-tile
-                            class="grid h-12 w-9 place-items-center rounded-lg border-2 border-dashed border-pine-800/30 bg-white text-2xl font-bold uppercase text-pine-800 shadow-inner transition-all duration-150"
+                            class="grid aspect-[3/4] min-w-0 max-w-9 flex-1 place-items-center rounded-md border-2 border-dashed border-pine-800/30 bg-white text-[min(1.5rem,7cqi)] font-bold uppercase text-pine-800 shadow-inner transition-all duration-150"
                         ></span>
                     </span>
                     <input
