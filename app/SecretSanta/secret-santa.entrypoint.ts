@@ -180,6 +180,36 @@ for (const event of ['input', 'focusin', 'focusout']) {
 	})
 }
 
+// Sound clues
+
+document.addEventListener('click', (e) => {
+	const button = (e.target as HTMLElement).closest('[data-sound-play]')
+	const player = button?.closest<HTMLElement>('[data-sound]')
+	const audio = player?.querySelector('audio')
+
+	if (!player || !audio) {
+		return
+	}
+
+	// Always start from the beginning, so tapping again replays the sound
+	audio.currentTime = 0
+	audio.play()
+	player.classList.add('is-playing')
+	navigator.vibrate?.(30)
+
+	audio.onended = () => player.classList.remove('is-playing')
+	audio.onpause = () => player.classList.remove('is-playing')
+
+	const plays = Number(player.dataset.plays ?? 0) + 1
+	player.dataset.plays = String(plays)
+
+	const label = player.querySelector('[data-sound-plays]')
+
+	if (label && plays > 1) {
+		label.textContent = plays >= 5 ? `Played ${plays} times, the elves are getting dizzy 🌀` : `Played ${plays} times`
+	}
+})
+
 // React to an answer being checked
 
 const confettiCanvas = document.querySelector<HTMLCanvasElement>('#confetti')!

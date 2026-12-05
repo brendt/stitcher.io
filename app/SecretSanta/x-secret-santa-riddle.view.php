@@ -80,6 +80,37 @@ $ornamentClass = static fn (int $i): string => match (true) {
                 {{ $riddle->question }}
             </p>
 
+            <!-- Sound clues can be replayed as often as needed, see `secret-santa.entrypoint.ts` -->
+            <div :if="$riddle->sound" data-sound class="group/sound mt-6 flex items-center gap-4 rounded-2xl bg-pine-800 p-4 text-cream shadow-inner">
+                <audio :src="$riddle->sound" preload="auto"></audio>
+                <button
+                    type="button"
+                    data-sound-play
+                    class="relative grid size-16 shrink-0 cursor-pointer place-items-center rounded-full bg-gradient-to-b from-red-500 to-red-700 text-2xl shadow-[0_4px_0_#7f1d1d] transition active:translate-y-0.5 active:shadow-[0_2px_0_#7f1d1d]"
+                    aria-label="Play the sound"
+                >
+                    <span class="absolute inset-0 rounded-full ring-4 ring-red-400/60 opacity-0 group-[.is-playing]/sound:animate-ripple"></span>
+                    <span class="absolute inset-0 rounded-full ring-4 ring-red-400/40 opacity-0 group-[.is-playing]/sound:animate-ripple [animation-delay:0.4s]"></span>
+                    <span class="relative group-[.is-playing]/sound:hidden">▶</span>
+                    <span class="relative hidden group-[.is-playing]/sound:inline">🔔</span>
+                </button>
+                <div class="flex min-w-0 grow flex-col gap-2">
+                    <span class="font-semibold">
+                        <span class="group-[.is-playing]/sound:hidden">Tap to listen</span>
+                        <span class="hidden group-[.is-playing]/sound:inline">Listen…</span>
+                    </span>
+                    <!-- Equalizer bars that only dance while the sound is playing -->
+                    <div class="flex h-6 items-end gap-1" aria-hidden="true">
+                        <span
+                            :foreach="[40, 75, 55, 100, 65, 85, 45, 70, 95, 50, 80, 60] as $index => $height"
+                            class="w-1.5 origin-bottom rounded-full bg-amber-300/40 group-[.is-playing]/sound:bg-amber-300 group-[.is-playing]/sound:animate-equalize"
+                            style="height: {{ $height }}%; animation-delay: {{ $index * 0.07 }}s;"
+                        ></span>
+                    </div>
+                    <span data-sound-plays class="text-xs text-cream/60">Play it as often as you like</span>
+                </div>
+            </div>
+
             <form
                 class="mt-6 flex flex-col gap-4"
                 :hx-post="uri([SecretSantaController::class, 'answer'])"

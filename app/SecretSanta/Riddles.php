@@ -18,6 +18,13 @@ final class Riddles
                 answer: ['puddle', 'a puddle'],
                 hint: 'Think about what happens to a snowman when the sun comes out.',
             ),
+            new Riddle(
+                title: 'Listen closely',
+                question: 'Somewhere in this house, something makes exactly this sound. Track it down, and the next word will be waiting for you there.',
+                answer: 'jingle',
+                hint: 'Try the kitchen…',
+                sound: '/clues/clue-1.m4a',
+            ),
         ];
     }
 
