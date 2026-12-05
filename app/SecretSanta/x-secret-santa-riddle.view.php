@@ -100,13 +100,15 @@ $ornamentClass = static fn (int $i): string => match (true) {
                 <!-- The input is invisible and laid over the tiles, which mirror what's typed, see `secret-santa.entrypoint.ts` -->
                 <label class="relative block cursor-text">
                     <span class="sr-only">Jouw antwoord</span>
-                    <!-- Tiles always stay on one row, long answers get narrower tiles, with letters scaled to the tile's width -->
-                    <span data-tiles class="flex justify-center @container" :class="$riddle->length() > 8 ? 'gap-1' : 'gap-1.5'" aria-hidden="true">
-                        <span
-                            :foreach="range(1, $riddle->length()) as $_"
-                            data-tile
-                            class="grid aspect-[3/4] min-w-0 max-w-9 flex-1 place-items-center rounded-md border-2 border-dashed border-pine-800/30 bg-white text-[min(1.5rem,7cqi)] font-bold uppercase text-pine-800 shadow-inner transition-all duration-150"
-                        ></span>
+                    <!-- One row of tiles per part of the answer. Every tile is as wide as the longest row allows, see `[data-tiles]` in `secret-santa.entrypoint.css` -->
+                    <span data-tiles class="flex flex-col items-center" style="--tiles: {{ max($riddle->rows()) }};" aria-hidden="true">
+                        <span :foreach="$riddle->rows() as $row" class="flex justify-center">
+                            <span
+                                :foreach="range(1, $row) as $_"
+                                data-tile
+                                class="grid aspect-[3/4] shrink-0 place-items-center rounded-md border-2 border-dashed border-pine-800/30 bg-white font-bold uppercase text-pine-800 shadow-inner transition-all duration-150"
+                            ></span>
+                        </span>
                     </span>
                     <input
                         data-answer-input

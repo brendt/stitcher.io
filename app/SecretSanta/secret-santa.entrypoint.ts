@@ -165,7 +165,7 @@ function updateTiles(input: HTMLInputElement): void {
 		tile.classList.toggle('is-active', focused && index === letters.length)
 	})
 
-	tiles.classList.toggle('is-overflowing', letters.length > tiles.children.length)
+	tiles.classList.toggle('is-overflowing', letters.length > tiles.querySelectorAll('[data-tile]').length)
 }
 
 const isAnswerInput = (target: EventTarget | null): target is HTMLInputElement =>

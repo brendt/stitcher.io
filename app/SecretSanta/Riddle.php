@@ -8,7 +8,7 @@ final readonly class Riddle
     public array $answers;
 
     /**
-     * @param string|string[] $answer One or more accepted answers, compared case- and accent-insensitive
+     * @param string|string[] $answer One or more accepted answers, compared case- and accent-insensitive. A dash in the first answer starts a new row of letter tiles, it's ignored when checking an answer
      * @param string|null $sound A sound to play, relative to the public directory, for riddles where the solver has to find where in the house that sound comes from
      */
     public function __construct(
@@ -25,7 +25,22 @@ final readonly class Riddle
      */
     public function length(): int
     {
-        return mb_strlen(self::normalize($this->answers[0]));
+        return array_sum($this->rows());
+    }
+
+    /**
+     * The amount of letter tiles on each row, rows are split by a dash in the first answer.
+     *
+     * @return int[]
+     */
+    public function rows(): array
+    {
+        $rows = array_map(
+            static fn (string $part) => mb_strlen(self::normalize($part)),
+            explode('-', $this->answers[0]),
+        );
+
+        return array_values(array_filter($rows));
     }
 
     public function matches(string $input): bool
