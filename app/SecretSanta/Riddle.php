@@ -10,12 +10,14 @@ final readonly class Riddle
     /**
      * @param string|string[] $answer One or more accepted answers, compared case- and accent-insensitive. A dash in the first answer starts a new row of letter tiles, it's ignored when checking an answer
      * @param string|null $sound A sound to play, relative to the public directory, for riddles where the solver has to find where in the house that sound comes from
+     * @param string|null $image An image to show, relative to the public directory, which can be tapped to view it full screen
      */
     public function __construct(
         public string $question,
         string|array $answer,
         public ?string $hint = null,
         public ?string $sound = null,
+        public ?string $image = null,
     ) {
         $this->answers = is_array($answer) ? $answer : [$answer];
     }

@@ -201,6 +201,21 @@ document.addEventListener('click', (e) => {
 	audio.onpause = () => player.classList.remove('is-playing')
 })
 
+// Image clues, tapping the image shows it full screen, tapping anywhere closes it again
+
+document.addEventListener('click', (e) => {
+	const target = e.target as HTMLElement
+	const openButton = target.closest('[data-image-open]')
+
+	if (openButton) {
+		openButton.closest('[data-image]')?.querySelector<HTMLDialogElement>('[data-image-dialog]')?.showModal()
+
+		return
+	}
+
+	target.closest<HTMLDialogElement>('[data-image-dialog]')?.close()
+})
+
 // Keep the current ornament in view when the tracker has more ornaments than fit on screen
 
 function centerCurrentOrnament(smooth: boolean): void {

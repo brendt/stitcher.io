@@ -56,9 +56,27 @@ $ornamentClass = static fn (int $i): string => match (true) {
             <span class="text-xs font-bold uppercase tracking-[0.25em] text-red-700">
                 Raadsel {{ $progress + 1 }}
             </span>
-            <p class="mt-2 text-lg leading-relaxed font-medium text-night-800">
+            <p :if="$riddle->question" class="mt-2 text-lg leading-relaxed font-medium text-night-800">
                 {{ $riddle->question }}
             </p>
+
+            <!-- Image clues take up the space that's left in the card, and open full screen when tapped, see `secret-santa.entrypoint.ts` -->
+            <div :if="$riddle->image" data-image class="mt-4 flex min-h-40 grow flex-col">
+                <button
+                    type="button"
+                    data-image-open
+                    class="group/image relative grow cursor-zoom-in overflow-hidden rounded-2xl bg-pine-800 p-1.5 shadow-inner"
+                    aria-label="Bekijk de foto in het groot"
+                >
+                    <img :src="$riddle->image" alt="" class="absolute inset-1.5 size-[calc(100%-0.75rem)] rounded-xl object-contain"/>
+                    <span class="absolute right-3 bottom-3 rounded-full bg-night-900/70 px-2.5 py-1 text-xs font-semibold text-cream backdrop-blur">
+                        🔍 Tik om te vergroten
+                    </span>
+                </button>
+                <dialog data-image-dialog class="m-0 size-full max-h-none max-w-none cursor-zoom-out bg-transparent p-4 backdrop:bg-night-900/95">
+                    <img :src="$riddle->image" alt="" class="size-full object-contain"/>
+                </dialog>
+            </div>
 
             <!-- Sound clues can be replayed as often as needed, see `secret-santa.entrypoint.ts` -->
             <div :if="$riddle->sound" data-sound class="group/sound mt-6 flex items-center gap-4 rounded-2xl bg-pine-800 p-4 text-cream shadow-inner">
