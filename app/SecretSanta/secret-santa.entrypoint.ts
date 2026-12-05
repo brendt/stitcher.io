@@ -199,15 +199,6 @@ document.addEventListener('click', (e) => {
 
 	audio.onended = () => player.classList.remove('is-playing')
 	audio.onpause = () => player.classList.remove('is-playing')
-
-	const plays = Number(player.dataset.plays ?? 0) + 1
-	player.dataset.plays = String(plays)
-
-	const label = player.querySelector('[data-sound-plays]')
-
-	if (label && plays > 1) {
-		label.textContent = plays >= 5 ? `${plays} keer afgespeeld, de elfjes worden duizelig 🌀` : `${plays} keer afgespeeld`
-	}
 })
 
 // Keep the current ornament in view when the tracker has more ornaments than fit on screen

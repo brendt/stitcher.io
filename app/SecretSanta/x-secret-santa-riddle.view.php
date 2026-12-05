@@ -87,7 +87,6 @@ $ornamentClass = static fn (int $i): string => match (true) {
                             style="height: {{ $height }}%; animation-delay: {{ $index * 0.07 }}s;"
                         ></span>
                     </div>
-                    <span data-sound-plays class="text-xs text-cream/60">Speel het zo vaak af als je wilt</span>
                 </div>
             </div>
 
