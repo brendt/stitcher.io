@@ -124,10 +124,6 @@ $ornamentClass = static fn (int $i): string => match (true) {
                     />
                 </label>
 
-                <p class="text-center text-xs font-medium text-night-800/50">
-                    {{ $riddle->length() }} letters · tik op de vakjes om te typen
-                </p>
-
                 <p :if="$wrong" role="alert" class="rounded-xl bg-red-100 px-4 py-2 text-center font-semibold text-red-700">
                     {{ $wrongMessage }}
                 </p>

@@ -21,14 +21,6 @@ final readonly class Riddle
     }
 
     /**
-     * The amount of letters of the first answer, shown as empty tiles to help the solver.
-     */
-    public function length(): int
-    {
-        return array_sum($this->rows());
-    }
-
-    /**
      * The amount of letter tiles on each row, rows are split by a dash in the first answer.
      *
      * @return int[]
