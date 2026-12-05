@@ -79,10 +79,6 @@ $bulbColors = ['bg-red-500 shadow-red-400', 'bg-amber-300 shadow-amber-200', 'bg
         :total="$total"
         :showHint="$showHint"
     />
-
-    <p class="text-center text-xs text-cream/50">
-        Answers aren't case-sensitive. Santa is watching, no googling! 👀
-    </p>
 </main>
 
 <!-- Snowy hills with a little forest -->
