@@ -72,11 +72,7 @@ $ornamentClass = static fn (int $i): string => match (true) {
             <span class="text-xs font-bold uppercase tracking-[0.25em] text-red-700">
                 Riddle {{ $progress + 1 }}
             </span>
-            <h2 class="mt-1 font-festive text-4xl leading-tight text-pine-800">
-                {{ $riddle->title }}
-            </h2>
-
-            <p class="mt-4 text-lg leading-relaxed font-medium text-night-800">
+            <p class="mt-2 text-lg leading-relaxed font-medium text-night-800">
                 {{ $riddle->question }}
             </p>
 

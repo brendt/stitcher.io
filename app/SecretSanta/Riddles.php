@@ -13,13 +13,11 @@ final class Riddles
     {
         return [
             new Riddle(
-                title: 'The first clue',
                 question: 'I\'m born in winter, I wear a carrot nose, and come July, I\'m nothing but a… what?',
                 answer: ['puddle', 'a puddle'],
                 hint: 'Think about what happens to a snowman when the sun comes out.',
             ),
             new Riddle(
-                title: 'Listen closely',
                 question: 'Somewhere in this house, something makes exactly this sound. Track it down, and the next word will be waiting for you there.',
                 answer: 'jingle',
                 hint: 'Try the kitchen…',

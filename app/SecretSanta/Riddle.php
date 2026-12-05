@@ -12,7 +12,6 @@ final readonly class Riddle
      * @param string|null $sound A sound to play, relative to the public directory, for riddles where the solver has to find where in the house that sound comes from
      */
     public function __construct(
-        public string $title,
         public string $question,
         string|array $answer,
         public ?string $hint = null,
