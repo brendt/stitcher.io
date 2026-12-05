@@ -43,7 +43,7 @@ $ornamentClass = static fn (int $i): string => match (true) {
     <!-- The current riddle, or the final reveal once every riddle has been solved -->
     <div :if="$riddle" class="candy-cane flex min-h-0 grow flex-col rounded-[2rem] p-2 shadow-2xl shadow-black/50" :class="$solved ? 'animate-unwrap' : ''">
         <!-- On very small screens, the card's content scrolls instead of the page -->
-        <div data-card-scroll class="relative flex min-h-0 grow touch-pan-y flex-col overflow-x-hidden overflow-y-auto overscroll-contain rounded-[1.6rem] bg-cream px-5 pt-8 pb-6 text-night-900">
+        <div data-card-scroll class="relative flex min-h-0 grow touch-pan-y flex-col overflow-x-hidden overflow-y-auto overscroll-contain rounded-[1.6rem] bg-cream px-5 pt-10 pb-6 text-night-900">
             <!-- Holly -->
             <div class="absolute -top-1 -right-1 text-4xl rotate-12 select-none" aria-hidden="true">🌿</div>
             <div class="absolute top-4 right-5 flex gap-0.5 select-none" aria-hidden="true">
@@ -52,10 +52,7 @@ $ornamentClass = static fn (int $i): string => match (true) {
                 <span class="size-2.5 rounded-full bg-red-600"></span>
             </div>
 
-            <span class="text-xs font-bold uppercase tracking-[0.25em] text-red-700">
-                Raadsel {{ $progress + 1 }}
-            </span>
-            <p :if="$riddle->question" class="mt-2 text-lg leading-relaxed font-medium text-night-800">
+            <p :if="$riddle->question" class="text-lg leading-relaxed font-medium text-night-800">
                 {{ $riddle->question }}
             </p>
 
