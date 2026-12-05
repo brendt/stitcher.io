@@ -180,6 +180,55 @@ for (const event of ['input', 'focusin', 'focusout']) {
 	})
 }
 
+// The mobile keyboard
+
+/**
+ * Scrolls the card all the way down, so the tiles and button are visible right above the keyboard.
+ */
+function scrollCardToAnswer(): void {
+	const scroller = document.querySelector<HTMLElement>('[data-card-scroll]')
+
+	scroller?.scrollTo({ top: scroller.scrollHeight, behavior: 'instant' })
+}
+
+const viewport = window.visualViewport
+
+if (viewport) {
+	let frame: number | undefined
+
+	// iOS doesn't resize the page when the keyboard opens, it scrolls it instead, which pushes the top of the card out of view.
+	// So the page is shrunk to the part of the screen that's still visible, and scrolled back to the top.
+	const updateViewport = () => {
+		cancelAnimationFrame(frame ?? 0)
+
+		frame = requestAnimationFrame(() => {
+			const keyboardIsOpen = viewport.height < window.innerHeight - 100
+
+			if (keyboardIsOpen) {
+				document.documentElement.style.setProperty('--viewport-height', `${viewport.height}px`)
+			} else {
+				document.documentElement.style.removeProperty('--viewport-height')
+			}
+
+			window.scrollTo(0, 0)
+
+			if (keyboardIsOpen && isAnswerInput(document.activeElement)) {
+				scrollCardToAnswer()
+			}
+		})
+	}
+
+	viewport.addEventListener('resize', updateViewport)
+	viewport.addEventListener('scroll', updateViewport)
+}
+
+// Also scroll down right away when the input is focused, instead of waiting for the keyboard to finish opening
+document.addEventListener('focusin', (e) => {
+	if (isAnswerInput(e.target)) {
+		scrollCardToAnswer()
+	}
+})
+
 // Sound clues
 
 document.addEventListener('click', (e) => {

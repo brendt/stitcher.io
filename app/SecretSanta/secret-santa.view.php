@@ -29,7 +29,8 @@ $bulbColors = ['bg-red-500 shadow-red-400', 'bg-amber-300 shadow-amber-200', 'bg
     <x-vite-tags entrypoint="app/SecretSanta/secret-santa.entrypoint.css"/>
     <x-vite-tags entrypoint="app/SecretSanta/secret-santa.entrypoint.ts"/>
 </head>
-<body class="flex h-dvh flex-col overflow-hidden overscroll-none font-santa text-cream antialiased bg-gradient-to-b from-night-900 via-night-700 to-pine-900 selection:bg-red-500/60">
+<!-- While the keyboard is open, the page shrinks to the part of the screen above it, see `--viewport-height` in `secret-santa.entrypoint.ts` -->
+<body class="flex h-(--viewport-height,100dvh) flex-col overflow-hidden overscroll-none font-santa text-cream antialiased bg-gradient-to-b from-night-900 via-night-700 to-pine-900 selection:bg-red-500/60">
 
 <!-- Falling snow and confetti are drawn on these, see `secret-santa.entrypoint.ts` -->
 <canvas id="snow" class="pointer-events-none fixed inset-0 z-0 size-full"></canvas>
