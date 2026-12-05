@@ -206,9 +206,28 @@ document.addEventListener('click', (e) => {
 	const label = player.querySelector('[data-sound-plays]')
 
 	if (label && plays > 1) {
-		label.textContent = plays >= 5 ? `Played ${plays} times, the elves are getting dizzy 🌀` : `Played ${plays} times`
+		label.textContent = plays >= 5 ? `${plays} keer afgespeeld, de elfjes worden duizelig 🌀` : `${plays} keer afgespeeld`
 	}
 })
+
+// Keep the current ornament in view when the tracker has more ornaments than fit on screen
+
+function centerCurrentOrnament(smooth: boolean): void {
+	const tracker = document.querySelector<HTMLElement>('[data-tracker]')
+	const current = tracker?.querySelector<HTMLElement>('[data-current="true"]') ?? tracker?.lastElementChild as HTMLElement | null
+
+	if (!tracker || !current) {
+		return
+	}
+
+	// Scrolling the tracker itself, so the page doesn't move like it would with `scrollIntoView()`
+	tracker.scrollTo({
+		left: current.offsetLeft - tracker.offsetLeft - (tracker.clientWidth - current.offsetWidth) / 2,
+		behavior: smooth ? 'smooth' : 'instant',
+	})
+}
+
+centerCurrentOrnament(false)
 
 // React to an answer being checked
 
@@ -216,6 +235,8 @@ const confettiCanvas = document.querySelector<HTMLCanvasElement>('#confetti')!
 const confettiContext = fitCanvas(confettiCanvas)
 
 document.body.addEventListener('htmx:afterSettle', () => {
+	centerCurrentOrnament(true)
+
 	const riddle = document.querySelector<HTMLElement>('#riddle')
 
 	if (riddle?.dataset.state === 'wrong') {
@@ -227,7 +248,6 @@ document.body.addEventListener('htmx:afterSettle', () => {
 
 	if (riddle?.dataset.state === 'solved') {
 		navigator.vibrate?.(120)
-		riddle.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
 		if (!reducedMotion) {
 			burstConfetti(confettiCanvas, confettiContext)

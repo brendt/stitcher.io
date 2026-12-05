@@ -10,7 +10,7 @@ $bulbColors = ['bg-red-500 shadow-red-400', 'bg-amber-300 shadow-amber-200', 'bg
 ?>
 
 <!doctype html>
-<html lang="en" class="bg-night-900">
+<html lang="nl" class="bg-night-900">
 <head>
     <title>Secret Santa 🎅</title>
     <meta charset="UTF-8"/>
@@ -29,7 +29,7 @@ $bulbColors = ['bg-red-500 shadow-red-400', 'bg-amber-300 shadow-amber-200', 'bg
     <x-vite-tags entrypoint="app/SecretSanta/secret-santa.entrypoint.css"/>
     <x-vite-tags entrypoint="app/SecretSanta/secret-santa.entrypoint.ts"/>
 </head>
-<body class="min-h-dvh font-santa text-cream antialiased overflow-x-hidden bg-gradient-to-b from-night-900 via-night-700 to-pine-900 selection:bg-red-500/60">
+<body class="flex h-dvh flex-col overflow-hidden overscroll-none font-santa text-cream antialiased bg-gradient-to-b from-night-900 via-night-700 to-pine-900 selection:bg-red-500/60">
 
 <!-- Falling snow and confetti are drawn on these, see `secret-santa.entrypoint.ts` -->
 <canvas id="snow" class="pointer-events-none fixed inset-0 z-0 size-full"></canvas>
@@ -46,7 +46,7 @@ $bulbColors = ['bg-red-500 shadow-red-400', 'bg-amber-300 shadow-amber-200', 'bg
 </div>
 
 <!-- String of lights -->
-<div class="relative z-10 h-14 overflow-hidden pt-[env(safe-area-inset-top)]">
+<div class="relative z-10 h-14 shrink-0 overflow-hidden pt-[env(safe-area-inset-top)]">
     <svg class="absolute inset-x-0 top-[env(safe-area-inset-top)] h-10 w-full" viewBox="0 0 400 40" preserveAspectRatio="none">
         <path d="M0 4 Q 33 30 66 4 T 133 4 T 200 4 T 266 4 T 333 4 T 400 4" fill="none" stroke="#1d3b2a" stroke-width="2"/>
     </svg>
@@ -60,19 +60,8 @@ $bulbColors = ['bg-red-500 shadow-red-400', 'bg-amber-300 shadow-amber-200', 'bg
     </div>
 </div>
 
-<main class="relative z-10 mx-auto flex max-w-md flex-col gap-6 px-5 pt-4 pb-56">
-    <header class="flex flex-col items-center text-center">
-        <span class="mb-2 inline-flex items-center gap-2 rounded-full border border-amber-200/30 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-amber-200 backdrop-blur">
-            ✦ Ho ho ho ✦
-        </span>
-        <h1 class="font-festive text-6xl leading-none text-white drop-shadow-[0_4px_0_rgba(185,28,28,0.9)] animate-float">
-            Secret Santa
-        </h1>
-        <p class="mt-3 max-w-xs text-balance text-cream/80">
-            Your gift is out there somewhere. Solve every riddle, find every word, and the trail will lead you to it.
-        </p>
-    </header>
-
+<!-- The page never scrolls, the riddle card takes up all the height that's left -->
+<main class="relative z-10 mx-auto flex min-h-0 w-full max-w-md grow flex-col px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
     <x-secret-santa-riddle
         :riddle="$riddle"
         :progress="$progress"
@@ -92,14 +81,6 @@ $bulbColors = ['bg-red-500 shadow-red-400', 'bg-amber-300 shadow-amber-200', 'bg
         </g>
         <path d="M0 120 Q 100 80 200 112 T 400 100 V160 H0 z" fill="#dfe9f5"/>
         <path d="M0 138 Q 120 110 240 136 T 400 128 V160 H0 z" fill="#ffffff"/>
-        <!-- A cozy cabin -->
-        <g transform="translate(190 92)">
-            <rect x="0" y="12" width="34" height="22" fill="#5b2c1a"/>
-            <path d="M-4 14 L17 -2 L38 14 z" fill="#ffffff"/>
-            <rect x="24" y="-2" width="5" height="10" fill="#3b1d12"/>
-            <rect x="6" y="18" width="8" height="8" fill="#fcd34d" class="animate-glow"/>
-            <rect x="20" y="20" width="7" height="14" fill="#3b1d12"/>
-        </g>
     </svg>
 </div>
 

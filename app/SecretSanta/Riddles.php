@@ -13,9 +13,9 @@ final class Riddles
     {
         return [
             new Riddle(
-                question: 'I\'m born in winter, I wear a carrot nose, and come July, I\'m nothing but a… what?',
-                answer: ['puddle', 'a puddle'],
-                hint: 'Think about what happens to a snowman when the sun comes out.',
+                question: 'Beste kerstekind, nee, dit is niet de kerstman of de sint. Wie dan wel? Dat weet jij denk ik snel. Antwoord nu dan maar, dan zijn we hopelijk vlug klaar.',
+                answer: ['Brent'],
+                hint: 'Gewoon een naam, Rein. Gewoon een naam. Kijk naar de website.',
             ),
             new Riddle(
                 question: 'Somewhere in this house, something makes exactly this sound. Track it down, and the next word will be waiting for you there.',
