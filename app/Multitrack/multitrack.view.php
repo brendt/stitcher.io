@@ -121,8 +121,7 @@ $files = [
     <!-- Sources -->
     <section class="mx-auto max-w-6xl px-6 py-12">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="text-sm font-semibold tracking-wider text-lane-audio uppercase">Sources</p>
-            <h2 class="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Everything your Mac can hear and see</h2>
+            <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Everything your Mac can hear and see</h2>
         </div>
 
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
