@@ -95,10 +95,21 @@ $files = [
             <strong class="font-semibold text-zinc-900">Multitrack Recorder</strong> records your microphones, screen, webcam, system audio and individual apps at once,
             each into its own perfectly synced file, so you can fix it all in the edit.
         </p>
+    </div>
 
-        <img src="/multitrack/icon.svg" alt="Multitrack Recorder icon" class="mx-auto mt-12 size-28 drop-shadow-2xl sm:size-36"/>
+    <!-- Screenshot -->
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <img
+            src="/multitrack/multitrack-1.png"
+            alt="Multitrack Recorder in light mode, with a RuneLite game window and a microphone as separate lanes"
+            width="2224"
+            height="962"
+            class="mx-auto w-full"
+        />
+    </div>
 
-        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+    <div class="relative mx-auto max-w-4xl px-6 pt-4 pb-20 text-center">
+        <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a href="{{ $downloadUrl }}" class="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-7 py-3.5 font-semibold text-white shadow-lg shadow-lane-app/20 transition hover:scale-[1.03] hover:bg-zinc-700">
                 <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.39 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71ZM14.08 5.84c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29Z"/></svg>
                 Download for Mac
@@ -108,17 +119,6 @@ $files = [
             </a>
         </div>
         <p class="mt-4 text-sm text-zinc-500">Free to use · macOS 14.4 or newer · Apple Silicon</p>
-    </div>
-
-    <!-- Screenshot -->
-    <div class="relative mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <img
-            src="/multitrack/multitrack-1.png"
-            alt="Multitrack Recorder in light mode, with a RuneLite game window and a microphone as separate lanes"
-            width="2224"
-            height="962"
-            class="mx-auto w-full"
-        />
     </div>
 </header>
 
