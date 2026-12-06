@@ -31,7 +31,7 @@ $features = [
     ],
     [
         'title' => 'Scenes',
-        'text' => 'Save a setup per use case: "Podcast", "Gaming", "Work". Pick one, press ⌘R, and you\'re recording.',
+        'text' => 'Save a setup per use case: "Podcast", "Gaming", "Work".',
     ],
     [
         'title' => 'Warns you in time',
