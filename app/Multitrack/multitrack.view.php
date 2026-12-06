@@ -9,7 +9,7 @@ $sources = [
     ['label' => 'System audio', 'text' => 'The full mix of everything your Mac plays.', 'color' => 'bg-lane-audio'],
     ['label' => 'Per-app audio', 'text' => 'Spotify, Chrome, and Discord; each on their own track.', 'color' => 'bg-lane-app'],
     ['label' => 'Displays & windows', 'text' => 'Full displays, or single app windows.', 'color' => 'bg-lane-video'],
-    ['label' => 'Webcams', 'text' => 'At the camera\'s own resolution.', 'color' => 'bg-lane-video'],
+    ['label' => 'Webcams', 'text' => 'At the camera\'s native resolution.', 'color' => 'bg-lane-video'],
 ];
 
 $features = [
