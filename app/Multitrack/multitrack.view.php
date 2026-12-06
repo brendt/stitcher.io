@@ -5,7 +5,7 @@
 
 $sources = [
     ['label' => 'Microphones', 'text' => 'Built-in, USB or the one in your webcam.', 'color' => 'bg-lane-audio'],
-    ['label' => 'Audio interfaces', 'text' => 'Every input its own file, or pair inputs into stereo.', 'color' => 'bg-lane-audio'],
+    ['label' => 'Audio interfaces', 'text' => 'Every input its own file.', 'color' => 'bg-lane-audio'],
     ['label' => 'System audio', 'text' => 'The full mix of everything your Mac plays.', 'color' => 'bg-lane-audio'],
     ['label' => 'Per-app audio', 'text' => 'Spotify, Chrome and Discord, each on their own track.', 'color' => 'bg-lane-app'],
     ['label' => 'Displays & windows', 'text' => 'A whole screen, one app, or a single window.', 'color' => 'bg-lane-video'],
