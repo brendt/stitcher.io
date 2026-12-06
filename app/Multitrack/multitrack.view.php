@@ -85,22 +85,32 @@ $files = [
     </nav>
 
     <div class="relative mx-auto max-w-4xl px-6 pt-16 pb-12 text-center sm:pt-24">
-        <img src="/multitrack/icon.svg" alt="Multitrack Recorder icon" class="mx-auto size-28 drop-shadow-2xl sm:size-36"/>
-
-        <p class="mt-8 inline-flex items-center gap-2 rounded-full bg-zinc-900/5 px-3 py-1 text-xs font-medium tracking-wide text-zinc-600 uppercase ring-1 ring-zinc-900/10">
-            <span class="size-2 rounded-full bg-rec animate-blink"></span>
-            For macOS
+        <!-- The problem -->
+        <h1 class="text-4xl font-bold tracking-tight text-balance text-zinc-900 sm:text-6xl">
+            One recording, baked together, is impossible to fix.
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-pretty text-zinc-600 sm:text-xl">
+            Your game is too loud. Your guest's mic clipped for a minute. A notification sound went off mid-sentence.
+            When everything is mixed into one file, there's nothing you can do about it.
         </p>
 
-        <h1 class="mt-6 text-5xl font-bold tracking-tight text-balance text-zinc-900 sm:text-7xl">
+        <!-- The solution -->
+        <p class="mt-20 inline-flex items-center gap-2 rounded-full bg-zinc-900/5 px-3 py-1 text-xs font-medium tracking-wide text-zinc-600 uppercase ring-1 ring-zinc-900/10">
+            <span class="size-2 rounded-full bg-rec animate-blink"></span>
+            Meet Multitrack Recorder for macOS
+        </p>
+
+        <h2 class="mt-6 text-4xl font-bold tracking-tight text-balance text-zinc-900 sm:text-6xl">
             Record everything.<br/>
             <span class="bg-gradient-to-r from-lane-audio via-lane-app to-lane-video bg-clip-text text-transparent">Every source its own track.</span>
-        </h1>
+        </h2>
 
         <p class="mx-auto mt-6 max-w-2xl text-lg text-pretty text-zinc-600 sm:text-xl">
             Microphones, audio interfaces, your screen, webcams, system audio and individual apps, recorded at once.
-            Each into its own file, perfectly in sync, ready for your editor.
+            Each into its own file, perfectly in sync, so you decide in the edit, not while recording.
         </p>
+
+        <img src="/multitrack/icon.svg" alt="Multitrack Recorder icon" class="mx-auto mt-12 size-28 drop-shadow-2xl sm:size-36"/>
 
         <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a href="{{ $downloadUrl }}" class="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-7 py-3.5 font-semibold text-white shadow-lg shadow-lane-app/20 transition hover:scale-[1.03] hover:bg-zinc-700">
@@ -127,18 +137,6 @@ $files = [
 </header>
 
 <main>
-    <!-- The problem -->
-    <section class="mx-auto max-w-3xl px-6 py-20 text-center">
-        <h2 class="text-3xl font-bold tracking-tight text-balance text-zinc-900 sm:text-4xl">
-            One recording, baked together, is impossible to fix.
-        </h2>
-        <p class="mt-6 text-lg text-pretty text-zinc-600">
-            Your game is too loud. Your guest's mic clipped for a minute. A notification sound went off mid-sentence.
-            When everything is mixed into one file, there's nothing you can do about it.
-            Multitrack Recorder keeps every source apart, so you decide in the edit, not while recording.
-        </p>
-    </section>
-
     <!-- Sources -->
     <section class="mx-auto max-w-6xl px-6 py-12">
         <div class="mx-auto max-w-2xl text-center">
