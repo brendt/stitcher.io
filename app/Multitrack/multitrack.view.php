@@ -189,7 +189,11 @@ $files = [
         <div class="mt-12 grid gap-6 md:grid-cols-2">
             <div class="rounded-3xl bg-zinc-50 p-8 ring-1 ring-zinc-900/10">
                 <h3 class="text-xl font-semibold text-zinc-900">Free</h3>
-                <p class="mt-1 text-zinc-600">Everything you need for a simple recording. Free forever.</p>
+                <p class="mt-1 text-zinc-600">Everything you need for a simple recording.</p>
+                <p class="mt-6 flex items-baseline gap-2">
+                    <span class="text-5xl font-bold tracking-tight text-zinc-900">$0</span>
+                    <span class="text-zinc-500">forever</span>
+                </p>
                 <ul class="mt-6 space-y-3">
                     <li class="flex gap-3"><span class="text-lane-audio">●</span> 2 audio tracks</li>
                     <li class="flex gap-3"><span class="text-lane-video">●</span> 1 video track at 30 fps</li>
@@ -206,6 +210,10 @@ $files = [
                     <span class="rounded-full bg-lane-app/15 px-3 py-1 text-xs font-semibold tracking-wide text-lane-app uppercase">Buy once</span>
                 </div>
                 <p class="mt-1 text-zinc-600">For when one mic isn't enough.</p>
+                <p class="mt-6 flex items-baseline gap-2">
+                    <span class="text-5xl font-bold tracking-tight text-zinc-900">$49</span>
+                    <span class="text-zinc-500">once</span>
+                </p>
                 <ul class="mt-6 space-y-3">
                     <li class="flex gap-3"><span class="text-lane-audio">●</span> Unlimited audio tracks</li>
                     <li class="flex gap-3"><span class="text-lane-video">●</span> Unlimited video tracks at 60 fps</li>
