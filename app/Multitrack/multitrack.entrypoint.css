@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* The app's lane colors: Apple's dark-mode system shades */
+    --color-lane-audio: #ff9f0a;
+    --color-lane-video: #0a84ff;
+    --color-lane-app: #bf5af2;
+    --color-rec: #ff453a;
+
+    --color-ink-950: #0c0d10;
+    --color-ink-900: #17191d;
+    --color-ink-800: #1f2227;
+    --color-ink-700: #2e3138;
+
+    --animate-meter: meter 1.4s ease-in-out infinite alternate;
+    --animate-blink: blink 1.6s ease-in-out infinite;
+
+    @keyframes meter {
+        0% { transform: scaleX(0.35); }
+        30% { transform: scaleX(0.8); }
+        55% { transform: scaleX(0.5); }
+        80% { transform: scaleX(0.92); }
+        100% { transform: scaleX(0.6); }
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.25; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-meter, .animate-blink {
+        animation: none;
+    }
+}

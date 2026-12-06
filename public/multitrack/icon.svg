@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Three lanes in the app's lane colors (LaneKind in LaneViews.swift:
+       orange = audio, blue = video, purple = audio + video), using Apple's
+       dark-mode system shades. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E3138"/><stop offset="1" stop-color="#17191D"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" filter="url(#shadow)"/>
+  <rect x="101" y="101" width="822" height="822" rx="184" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="2"/>
+  <!-- each lane: slightly rounded, tinted, with a thick left border in its
+       color and a meter inside, like the lane rows in the app -->
+  <clipPath id="lane0"><rect x="236" y="272" width="552" height="136" rx="14"/></clipPath>
+  <g clip-path="url(#lane0)">
+    <rect x="236" y="272" width="552" height="136" fill="#FF9F0A" fill-opacity="0.16"/>
+    <rect x="236" y="272" width="30" height="136" fill="#FF9F0A"/>
+    <rect x="294" y="316" width="466" height="48" rx="8" fill="#fff" fill-opacity="0.08"/>
+    <rect x="294" y="316" width="363" height="48" rx="8" fill="#FF9F0A"/>
+  </g>
+  <clipPath id="lane1"><rect x="236" y="444" width="552" height="136" rx="14"/></clipPath>
+  <g clip-path="url(#lane1)">
+    <rect x="236" y="444" width="552" height="136" fill="#0A84FF" fill-opacity="0.16"/>
+    <rect x="236" y="444" width="30" height="136" fill="#0A84FF"/>
+    <rect x="294" y="488" width="466" height="48" rx="8" fill="#fff" fill-opacity="0.08"/>
+    <rect x="294" y="488" width="256" height="48" rx="8" fill="#0A84FF"/>
+  </g>
+  <clipPath id="lane2"><rect x="236" y="616" width="552" height="136" rx="14"/></clipPath>
+  <g clip-path="url(#lane2)">
+    <rect x="236" y="616" width="552" height="136" fill="#BF5AF2" fill-opacity="0.16"/>
+    <rect x="236" y="616" width="30" height="136" fill="#BF5AF2"/>
+    <rect x="294" y="660" width="466" height="48" rx="8" fill="#fff" fill-opacity="0.08"/>
+    <rect x="294" y="660" width="308" height="48" rx="8" fill="#BF5AF2"/>
+  </g>
+</svg>
