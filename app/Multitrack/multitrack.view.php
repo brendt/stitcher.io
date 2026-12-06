@@ -137,7 +137,7 @@ $files = [
     <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
         <div>
             <p class="text-sm font-semibold tracking-wider text-lane-video uppercase">The result</p>
-            <h2 class="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">One folder per session.<br/>One file per source.</h2>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">One folder per session.<br/>One file per source.<br/>All synced together.</h2>
             <p class="mt-6 text-lg text-zinc-600">
                 Press record and every source gets its own file: lossless FLAC for audio, hardware-encoded HEVC for video.
                 They all cover exactly the same span of time, so they open side by side in any DAW or video editor, already aligned.
