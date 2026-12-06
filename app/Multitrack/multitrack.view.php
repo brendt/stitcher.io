@@ -126,17 +126,10 @@ $files = [
         </div>
 
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div :foreach="$sources as $i => $source" class="relative overflow-hidden rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-900/10">
+            <div :foreach="$sources as $source" class="relative overflow-hidden rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-900/10">
                 <div class="absolute inset-y-0 left-0 w-1.5" :class="$source['color']"></div>
                 <h3 class="font-semibold text-zinc-900">{{ $source['label'] }}</h3>
                 <p class="mt-1 text-zinc-600">{{ $source['text'] }}</p>
-                <div class="mt-5 h-2 overflow-hidden rounded-full bg-zinc-900/5">
-                    <div
-                        class="h-full origin-left rounded-full animate-meter"
-                        :class="$source['color']"
-                        style="animation-delay: -{{ $i * 0.45 }}s; animation-duration: {{ 1.1 + ($i % 3) * 0.3 }}s;"
-                    ></div>
-                </div>
             </div>
         </div>
     </section>
