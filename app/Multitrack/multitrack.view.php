@@ -179,14 +179,17 @@ $files = [
     <!-- Pricing -->
     <section class="mx-auto max-w-4xl px-6 py-12">
         <div class="mx-auto max-w-2xl text-center">
-            <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Start for free</h2>
-            <p class="mt-4 text-lg text-zinc-600">Need more tracks? Pro is a one-time purchase: you buy it, you keep it. Every 1.x update included.</p>
+            <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">No subscription required</h2>
+            <p class="mt-4 text-lg text-pretty text-zinc-600">
+                Start for free. When you need more tracks, buy Pro once and it's yours to keep.
+                No monthly fees, no renewals, and every 1.x update included.
+            </p>
         </div>
 
         <div class="mt-12 grid gap-6 md:grid-cols-2">
             <div class="rounded-3xl bg-zinc-50 p-8 ring-1 ring-zinc-900/10">
                 <h3 class="text-xl font-semibold text-zinc-900">Free</h3>
-                <p class="mt-1 text-zinc-600">Everything you need for a simple recording.</p>
+                <p class="mt-1 text-zinc-600">Everything you need for a simple recording. Free forever.</p>
                 <ul class="mt-6 space-y-3">
                     <li class="flex gap-3"><span class="text-lane-audio">●</span> 2 audio tracks</li>
                     <li class="flex gap-3"><span class="text-lane-video">●</span> 1 video track at 30 fps</li>
@@ -198,12 +201,17 @@ $files = [
             </div>
 
             <div class="relative rounded-3xl bg-gradient-to-b from-lane-app/15 to-white p-8 ring-1 ring-lane-app/40">
-                <h3 class="text-xl font-semibold text-zinc-900">Pro</h3>
+                <div class="flex items-center justify-between gap-4">
+                    <h3 class="text-xl font-semibold text-zinc-900">Pro</h3>
+                    <span class="rounded-full bg-lane-app/15 px-3 py-1 text-xs font-semibold tracking-wide text-lane-app uppercase">Buy once</span>
+                </div>
                 <p class="mt-1 text-zinc-600">For when one mic isn't enough.</p>
                 <ul class="mt-6 space-y-3">
                     <li class="flex gap-3"><span class="text-lane-audio">●</span> Unlimited audio tracks</li>
                     <li class="flex gap-3"><span class="text-lane-video">●</span> Unlimited video tracks at 60 fps</li>
                     <li class="flex gap-3"><span class="text-lane-app">●</span> Unlimited scenes</li>
+                    <li class="flex gap-3"><span class="text-zinc-900">●</span> One-time purchase, no subscription</li>
+                    <li class="flex gap-3"><span class="text-zinc-900">●</span> All 1.x updates included</li>
                     <li class="flex gap-3"><span class="text-zinc-900">●</span> Try it free for 14 days</li>
                 </ul>
                 <a href="{{ $downloadUrl }}" class="mt-8 block rounded-full bg-zinc-900 py-3 text-center font-semibold text-white transition hover:bg-zinc-700">
