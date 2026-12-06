@@ -176,25 +176,6 @@ $files = [
         </div>
     </section>
 
-    <!-- Dark mode screenshot -->
-    <section class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-        <div class="mx-auto mb-12 max-w-2xl text-center">
-            <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Feels right at home on your Mac</h2>
-            <p class="mt-4 text-lg text-zinc-600">
-                A native app with scenes on the left and your sources as lanes on the right, like tracks in a DAW.
-                Live previews and level meters show what's coming in, before you hit record. In light mode and dark mode.
-            </p>
-        </div>
-        <img
-            src="/multitrack/multitrack-2.png"
-            alt="Multitrack Recorder in dark mode, recording a display with system audio, the RustRover window with its audio, and a microphone as separate lanes"
-            width="2224"
-            height="1498"
-            loading="lazy"
-            class="mx-auto w-full"
-        />
-    </section>
-
     <!-- Pricing -->
     <section class="mx-auto max-w-4xl px-6 py-12">
         <div class="mx-auto max-w-2xl text-center">
