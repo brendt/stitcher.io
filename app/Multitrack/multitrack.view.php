@@ -90,7 +90,7 @@ $files = [
         </h1>
 
         <p class="mx-auto mt-6 max-w-2xl text-lg text-pretty text-zinc-600 sm:text-xl">
-            <strong class="font-semibold text-zinc-900">Multitrack Recorder</strong> saves every microphone, screen, app and webcam to its own file, so you can edit each one afterwards.
+            <strong class="font-semibold text-zinc-900">Multitrack Recorder</strong> saves every microphone, screen, app, and webcam to its own file, so you can edit each one afterwards.
             No more clipped mic or notification ding ruining the take, and no video glitch forcing you to redo everything.
         </p>
     </div>
@@ -111,9 +111,6 @@ $files = [
             <a href="{{ $downloadUrl }}" class="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-7 py-3.5 font-semibold text-white shadow-lg shadow-lane-app/20 transition hover:scale-[1.03] hover:bg-zinc-700">
                 <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.39 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71ZM14.08 5.84c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29Z"/></svg>
                 Download for Mac
-            </a>
-            <a href="#features" class="rounded-full px-6 py-3.5 font-medium text-zinc-700 ring-1 ring-zinc-900/10 transition hover:bg-zinc-900/5 hover:text-zinc-900">
-                See what it does
             </a>
         </div>
         <p class="mt-4 text-sm text-zinc-500">Free to use · macOS 14.4 or newer · Apple Silicon</p>
