@@ -90,9 +90,8 @@ $files = [
         </h1>
 
         <p class="mx-auto mt-6 max-w-2xl text-lg text-pretty text-zinc-600 sm:text-xl">
-            When everything ends up in one file, a loud game, a clipped mic or a notification mid-sentence ruins the take.
-            <strong class="font-semibold text-zinc-900">Multitrack Recorder</strong> records your microphones, screen, webcam, system audio and individual apps at once,
-            each into its own perfectly synced file, so you can fix it all in the edit.
+            <strong class="font-semibold text-zinc-900">Multitrack Recorder</strong> saves every microphone, screen, app and webcam to its own file, so you can edit each one afterwards.
+            No more clipped mic or notification ding ruining the take, and no video glitch forcing you to redo everything.
         </p>
     </div>
 
