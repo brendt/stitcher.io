@@ -177,7 +177,7 @@ $files = [
     </section>
 
     <!-- Pricing -->
-    <section class="mx-auto max-w-4xl px-6 py-12">
+    <section class="mx-auto max-w-4xl px-6 pt-12 pb-28">
         <div class="mx-auto max-w-2xl text-center">
             <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">No subscription required</h2>
             <p class="mt-4 text-lg text-pretty text-zinc-600">
@@ -219,16 +219,6 @@ $files = [
                 </a>
             </div>
         </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="mx-auto max-w-3xl px-6 py-28 text-center">
-        <img src="/multitrack/icon.svg" alt="" class="mx-auto size-20"/>
-        <h2 class="mt-6 text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl">Stop mixing. Start recording.</h2>
-        <a href="{{ $downloadUrl }}" class="mt-10 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-7 py-3.5 font-semibold text-white transition hover:scale-[1.03] hover:bg-zinc-700">
-            Download for Mac
-        </a>
-        <p class="mt-4 text-sm text-zinc-500">Requires macOS 14.4 or newer on Apple Silicon</p>
     </section>
 </main>
 
