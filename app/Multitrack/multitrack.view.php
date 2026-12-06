@@ -27,7 +27,7 @@ $features = [
     ],
     [
         'title' => 'Lossless audio',
-        'text' => 'FLAC at 24-bit, at your device\'s own sample rate. No processing, no resampling: just the raw signal. Or WAV, if you prefer.',
+        'text' => 'FLAC at 24-bit, at your device\'s own sample rate. No processing, no resampling: just the raw signal.',
     ],
     [
         'title' => 'Scenes',
