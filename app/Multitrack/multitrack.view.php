@@ -86,8 +86,7 @@ $files = [
 
     <div class="relative mx-auto max-w-4xl px-6 pt-16 pb-12 text-center sm:pt-24">
         <h1 class="text-5xl font-bold tracking-tight text-balance text-zinc-900 sm:text-7xl">
-            Record everything.<br/>
-            <span class="bg-gradient-to-r from-lane-audio via-lane-app to-lane-video bg-clip-text text-transparent">Keep it all apart.</span>
+            We'll fix it <span class="bg-gradient-to-r from-lane-audio via-lane-app to-lane-video bg-clip-text text-transparent">in post</span>
         </h1>
 
         <p class="mx-auto mt-6 max-w-2xl text-lg text-pretty text-zinc-600 sm:text-xl">
