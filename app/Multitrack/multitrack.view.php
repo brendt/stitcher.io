@@ -165,8 +165,7 @@ $files = [
     <!-- Features -->
     <section id="features" class="mx-auto max-w-6xl scroll-mt-12 px-6 py-12">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="text-sm font-semibold tracking-wider text-lane-app uppercase">Built for creators</p>
-            <h2 class="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Podcasts, streams, tutorials and screencasts</h2>
+            <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Built for creators</h2>
         </div>
 
         <div class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
