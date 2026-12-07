@@ -141,9 +141,6 @@ $files = [
                 Press record and every source gets its own file: lossless FLAC for audio, hardware-encoded HEVC for video.
                 They all cover exactly the same span of time, so they open side by side in any DAW or video editor, already aligned.
             </p>
-            <p class="mt-4 text-lg text-zinc-600">
-                Sources that start late or go quiet are padded with silence, so nothing ever drifts out of place.
-            </p>
         </div>
 
         <div class="rounded-2xl bg-zinc-100 p-2 shadow-xl ring-1 ring-zinc-900/10">
