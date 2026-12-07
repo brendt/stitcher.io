@@ -191,8 +191,7 @@ $files = [
                 <h3 class="text-xl font-semibold text-zinc-900">Free</h3>
                 <p class="mt-1 text-zinc-600">Everything you need for a simple recording.</p>
                 <p class="mt-6 flex items-baseline gap-2">
-                    <span class="text-5xl font-bold tracking-tight text-zinc-900">$0</span>
-                    <span class="text-zinc-500">forever</span>
+                    <span class="text-5xl font-bold tracking-tight text-zinc-900">Free forever</span>
                 </p>
                 <ul class="mt-6 space-y-3">
                     <li class="flex gap-3"><span class="text-lane-audio">●</span> 2 audio tracks</li>
