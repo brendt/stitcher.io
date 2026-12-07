@@ -84,7 +84,7 @@ $files = [
         </a>
     </nav>
 
-    <div class="relative mx-auto max-w-4xl px-6 pt-16 pb-12 text-center sm:pt-24">
+    <div class="relative mx-auto max-w-4xl px-6 pt-16 pb-16 text-center sm:pt-24">
         <h1 class="text-5xl font-bold tracking-tight text-balance text-zinc-900 sm:text-7xl">
             We'll fix it in post
         </h1>
@@ -98,7 +98,7 @@ $files = [
     <!-- Screenshot -->
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
         <img
-            src="/multitrack/multitrack-1.png"
+            src="/multitrack/multitrack-2.png"
             alt="Multitrack Recorder in light mode, with a RuneLite game window and a microphone as separate lanes"
             width="2224"
             height="962"
@@ -106,7 +106,7 @@ $files = [
         />
     </div>
 
-    <div class="relative mx-auto max-w-4xl px-6 pt-4 pb-20 text-center">
+    <div class="relative mx-auto max-w-4xl px-6 pt-12 pb-8 text-center">
         <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a href="{{ $downloadUrl }}" class="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-7 py-3.5 font-semibold text-white shadow-lg shadow-lane-app/20 transition hover:scale-[1.03] hover:bg-zinc-700">
                 <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.39 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71ZM14.08 5.84c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29Z"/></svg>
@@ -119,9 +119,9 @@ $files = [
 
 <main>
     <!-- Sources -->
-    <section class="mx-auto max-w-6xl px-6 py-12">
+    <section class="mx-auto max-w-6xl px-6 py-16 sm:py-24">
         <div class="mx-auto max-w-2xl text-center">
-            <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Everything your Mac can hear and see</h2>
+            <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Record aything</h2>
         </div>
 
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -134,7 +134,7 @@ $files = [
     </section>
 
     <!-- Session folder -->
-    <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-2">
         <div>
             <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">One folder per session.<br/>One file per source.<br/>All synced together.</h2>
             <p class="mt-6 text-lg text-zinc-600">
@@ -160,12 +160,12 @@ $files = [
     </section>
 
     <!-- Features -->
-    <section id="features" class="mx-auto max-w-6xl scroll-mt-12 px-6 py-12">
+    <section id="features" class="mx-auto max-w-6xl scroll-mt-12 px-6 py-16 sm:py-24">
         <div class="mx-auto max-w-2xl text-center">
             <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Built by creators, for creators</h2>
         </div>
 
-        <div class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             <div :foreach="$features as $feature">
                 <h3 class="text-lg font-semibold text-zinc-900">{{ $feature['title'] }}</h3>
                 <p class="mt-2 text-zinc-600">{{ $feature['text'] }}</p>
@@ -174,10 +174,10 @@ $files = [
     </section>
 
     <!-- Pricing -->
-    <section class="mx-auto max-w-4xl px-6 pt-12 pb-28">
+    <section class="mx-auto max-w-4xl px-6 py-16 sm:py-24">
         <div class="mx-auto max-w-2xl text-center">
             <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">No subscription required</h2>
-            <p class="mt-4 text-lg text-pretty text-zinc-600">
+            <p class="mt-6 text-lg text-pretty text-zinc-600">
                 Start for free. When you need more tracks, buy Pro once and it's yours to keep.
                 No monthly fees, no renewals, and every 1.x update included.
             </p>
