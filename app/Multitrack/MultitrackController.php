@@ -13,6 +13,10 @@ final readonly class MultitrackController
 
     public const string RELEASES_URL = 'https://github.com/brendt/multitrack-recorder/releases/latest';
 
+    public function __construct(
+        private MultitrackConfig $config,
+    ) {}
+
     #[Get('/multitrack')]
     public function index(): View
     {
@@ -20,6 +24,7 @@ final readonly class MultitrackController
             'multitrack.view.php',
             downloadUrl: self::DOWNLOAD_URL,
             releasesUrl: self::RELEASES_URL,
+            config: $this->config,
         );
     }
 }

@@ -1,7 +1,11 @@
 <?php
 /**
  * @var string $downloadUrl
+ * @var string $releasesUrl
+ * @var \App\Multitrack\MultitrackConfig $config
  */
+
+use App\Multitrack\License\Customer\CustomerController;
 
 use function Tempest\Router\uri;
 
@@ -180,8 +184,8 @@ $files = [
         </div>
     </section>
 
-    <!-- Pricing -->
-    <section class="mx-auto max-w-4xl px-6 py-16 sm:py-24">
+    <!-- Pricing: the app links straight to #buy -->
+    <section id="buy" class="mx-auto max-w-4xl scroll-mt-8 px-6 py-16 sm:py-24">
         <div class="mx-auto max-w-2xl text-center">
             <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">No subscription required</h2>
             <p class="mt-6 text-lg text-pretty text-zinc-600">
@@ -216,7 +220,7 @@ $files = [
                 </div>
                 <p class="mt-1 text-zinc-600">For when one mic isn't enough.</p>
                 <p class="mt-6 flex items-baseline gap-2">
-                    <span class="text-5xl font-bold tracking-tight text-zinc-900">$49</span>
+                    <span class="text-5xl font-bold tracking-tight text-zinc-900">{{ $config->priceLabel }}</span>
                     <span class="text-zinc-500">once</span>
                 </p>
                 <ul class="mt-6 space-y-3">
@@ -227,9 +231,38 @@ $files = [
                     <li class="flex gap-3"><span class="text-zinc-900">●</span> All 1.x updates included</li>
                     <li class="flex gap-3"><span class="text-zinc-900">●</span> Try it free for 14 days</li>
                 </ul>
-                <a href="{{ $downloadUrl }}" class="mt-8 block rounded-full bg-zinc-900 py-3 text-center font-semibold text-white transition hover:bg-zinc-700">
-                    Download and start a trial
+                <button
+                    :if="$config->paddleClientToken && $config->checkoutPriceId"
+                    type="button"
+                    data-paddle-checkout
+                    :data-paddle-token="$config->paddleClientToken"
+                    :data-paddle-price="$config->checkoutPriceId"
+                    :data-paddle-sandbox="$config->isPaddleSandbox ? 'true' : 'false'"
+                    class="mt-8 block w-full cursor-pointer rounded-full bg-zinc-900 py-3 text-center font-semibold text-white transition hover:bg-zinc-700"
+                >
+                    Buy a license
+                </button>
+                <p :else class="mt-8 rounded-full bg-zinc-900/5 py-3 text-center font-medium text-zinc-600">
+                    Licenses go on sale soon
+                </p>
+                <a href="{{ $downloadUrl }}" class="mt-3 block rounded-full py-3 text-center font-medium text-zinc-900 ring-1 ring-zinc-900/10 transition hover:bg-zinc-900/5">
+                    Download and start a 14-day trial
                 </a>
+            </div>
+        </div>
+
+        <div class="mx-auto mt-12 grid max-w-3xl gap-8 text-sm text-zinc-600 sm:grid-cols-3">
+            <div>
+                <h3 class="font-semibold text-zinc-900">Yours to keep</h3>
+                <p class="mt-2">Pay once and get every 1.x update, on up to 3 Macs. Your license keeps working in 1.x forever. Version 2 will be a paid upgrade.</p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-zinc-900">Activating</h3>
+                <p class="mt-2">In the app, choose <em>Enter License Key…</em> in the app menu, or go to Settings (⌘,) ▸ License. Lost your key? <a :href="uri([CustomerController::class, 'index'])" class="text-zinc-900 underline">Find it here</a>.</p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-zinc-900">Private</h3>
+                <p class="mt-2">Activating sends only your license key, a one-way hash of your Mac's hardware id, and the app and macOS versions. No account, and no tracking in the app.</p>
             </div>
         </div>
     </section>
@@ -242,5 +275,19 @@ $files = [
     </div>
 </footer>
 
+<script :if="$config->paddleClientToken && $config->checkoutPriceId" src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script :if="$config->paddleClientToken && $config->checkoutPriceId">
+    document.querySelectorAll('[data-paddle-checkout]').forEach((button) => {
+        if (button.dataset.paddleSandbox === 'true') {
+            Paddle.Environment.set('sandbox');
+        }
+
+        Paddle.Initialize({ token: button.dataset.paddleToken });
+
+        button.addEventListener('click', () => {
+            Paddle.Checkout.open({ items: [{ priceId: button.dataset.paddlePrice, quantity: 1 }] });
+        });
+    });
+</script>
 </body>
 </html>
