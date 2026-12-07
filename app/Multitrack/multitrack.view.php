@@ -187,20 +187,22 @@ $files = [
         </div>
 
         <div class="mt-12 grid gap-6 md:grid-cols-2">
-            <div class="rounded-3xl bg-zinc-50 p-8 ring-1 ring-zinc-900/10">
-                <h3 class="text-xl font-semibold text-zinc-900">Free</h3>
+            <div class="flex flex-col rounded-3xl bg-zinc-50 p-8 ring-1 ring-zinc-900/10">
+                <h3 class="text-xl font-semibold text-zinc-900">Starter</h3>
                 <p class="mt-1 text-zinc-600">Everything you need for a simple recording.</p>
                 <p class="mt-6 flex items-baseline gap-2">
                     <span class="text-5xl font-bold tracking-tight text-zinc-900">Free forever</span>
                 </p>
-                <ul class="mt-6 space-y-3">
-                    <li class="flex gap-3"><span class="text-lane-audio">●</span> 2 audio tracks</li>
-                    <li class="flex gap-3"><span class="text-lane-video">●</span> 1 video track at 30 fps</li>
-                    <li class="flex gap-3"><span class="text-lane-app">●</span> 1 scene</li>
-                </ul>
-                <a href="{{ $downloadUrl }}" class="mt-8 block rounded-full py-3 text-center font-medium text-zinc-900 ring-1 ring-zinc-900/10 transition hover:bg-zinc-900/5">
-                    Download
-                </a>
+                <div class="mt-auto pt-6">
+                    <ul class="space-y-3">
+                        <li class="flex gap-3"><span class="text-lane-audio">●</span> 2 audio tracks</li>
+                        <li class="flex gap-3"><span class="text-lane-video">●</span> 1 video track at 30 fps</li>
+                        <li class="flex gap-3"><span class="text-lane-app">●</span> 1 scene</li>
+                    </ul>
+                    <a href="{{ $downloadUrl }}" class="mt-8 block rounded-full py-3 text-center font-medium text-zinc-900 ring-1 ring-zinc-900/10 transition hover:bg-zinc-900/5">
+                        Download
+                    </a>
+                </div>
             </div>
 
             <div class="relative rounded-3xl bg-gradient-to-b from-lane-app/15 to-white p-8 ring-1 ring-lane-app/40">
