@@ -231,7 +231,7 @@ $files = [
 <footer class="border-t border-zinc-200">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-zinc-500 sm:flex-row">
         <p>Multitrack Recorder, made by <a href="/" class="text-zinc-700 hover:text-zinc-900">Brent Roose</a></p>
-        <a href="{{ $downloadUrl }}" class="hover:text-zinc-900">Releases on GitHub</a>
+        <a href="{{ $releasesUrl }}" class="hover:text-zinc-900">Releases on GitHub</a>
     </div>
 </footer>
 
