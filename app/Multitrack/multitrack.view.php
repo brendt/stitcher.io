@@ -3,6 +3,8 @@
  * @var string $downloadUrl
  */
 
+use function Tempest\Router\uri;
+
 $sources = [
     ['label' => 'Microphones', 'text' => 'Built-in, USB or the one in your webcam.', 'color' => 'bg-lane-audio'],
     ['label' => 'Audio interfaces', 'text' => 'Every input its own file.', 'color' => 'bg-lane-audio'],
@@ -59,7 +61,12 @@ $files = [
     <meta name="theme-color" content="#ffffff"/>
     <meta property="og:title" content="Multitrack Recorder"/>
     <meta property="og:description" content="Record everything at once, each source into its own perfectly synced file."/>
-    <meta property="og:image" content="/multitrack/multitrack-1.png"/>
+    <meta property="og:image" :content="uri('/multitrack/meta.jpg')"/>
+    <meta property="og:image:width" content="2400"/>
+    <meta property="og:image:height" content="1260"/>
+    <meta property="og:image:alt" content="Multitrack Recorder: We'll fix it in post"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:image" :content="uri('/multitrack/meta.jpg')"/>
     <link rel="icon" type="image/svg+xml" href="/multitrack/icon.svg"/>
 
     <x-vite-tags entrypoint="app/Multitrack/multitrack.entrypoint.css"/>
