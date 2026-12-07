@@ -204,7 +204,7 @@ $files = [
                 <div class="mt-auto pt-6">
                     <ul class="space-y-3">
                         <li class="flex gap-3"><span class="text-lane-audio">●</span> 2 audio tracks</li>
-                        <li class="flex gap-3"><span class="text-lane-video">●</span> 1 video track at up to 60 fps</li>
+                        <li class="flex gap-3"><span class="text-lane-video">●</span> 1 video track</li>
                         <li class="flex gap-3"><span class="text-lane-app">●</span> 1 scene</li>
                     </ul>
                     <a href="{{ $downloadUrl }}" class="mt-8 block rounded-full py-3 text-center font-medium text-zinc-900 ring-1 ring-zinc-900/10 transition hover:bg-zinc-900/5">
@@ -225,7 +225,7 @@ $files = [
                 </p>
                 <ul class="mt-6 space-y-3">
                     <li class="flex gap-3"><span class="text-lane-audio">●</span> Unlimited audio tracks</li>
-                    <li class="flex gap-3"><span class="text-lane-video">●</span> Unlimited video tracks at up to 60 fps</li>
+                    <li class="flex gap-3"><span class="text-lane-video">●</span> Unlimited video tracks</li>
                     <li class="flex gap-3"><span class="text-lane-app">●</span> Unlimited scenes</li>
                     <li class="flex gap-3"><span class="text-zinc-900">●</span> One-time purchase, no subscription</li>
                     <li class="flex gap-3"><span class="text-zinc-900">●</span> All 1.x updates included</li>
