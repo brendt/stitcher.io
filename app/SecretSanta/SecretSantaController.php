@@ -28,7 +28,7 @@ final readonly class SecretSantaController
         private Session $session,
     ) {}
 
-    #[Get('/secret-santa')]
+    #[Get('/kerst')]
     public function index(): View
     {
         return view(
@@ -37,7 +37,7 @@ final readonly class SecretSantaController
         );
     }
 
-    #[Post('/secret-santa/answer')]
+    #[Post('/kerst/answer')]
     public function answer(Request $request): View
     {
         $progress = $this->progress();
@@ -62,7 +62,7 @@ final readonly class SecretSantaController
     /**
      * Starts over from the first riddle, only available while testing locally.
      */
-    #[Get('/secret-santa/reset')]
+    #[Get('/kerst/reset')]
     public function reset(Environment $environment): Redirect
     {
         if (! $environment->isProduction()) {
