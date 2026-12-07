@@ -102,7 +102,7 @@ $files = [
             alt="Multitrack Recorder in light mode, with a RuneLite game window and a microphone as separate lanes"
             width="2224"
             height="962"
-            class="mx-auto w-full"
+            class="mx-auto w-full rounded-xl shadow-2xl shadow-zinc-900/25 ring-1 ring-zinc-900/10"
         />
     </div>
 
