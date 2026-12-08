@@ -39,6 +39,49 @@ final class MultitrackConfig
         get => $this->isPaddleSandbox ? 'https://sandbox-api.paddle.com' : 'https://api.paddle.com';
     }
 
+    /**
+     * Parses MULTITRACK_PADDLE_PRICES, which maps Paddle price ids to the major versions they unlock. Accepts:
+     * - a single price id, which unlocks version 1: `pri_abc`
+     * - a comma-separated list, with majors after a colon (several joined by `|`): `pri_abc:1,pri_def:2,pri_upgrade:1|2`
+     * - a JSON object: `{"pri_abc": [1]}`
+     *
+     * @return array<string, int[]>
+     */
+    public static function parsePrices(?string $value): array
+    {
+        $value = trim((string) $value);
+
+        if ($value === '') {
+            return [];
+        }
+
+        $prices = [];
+
+        if (str_starts_with($value, '{')) {
+            $decoded = json_decode($value, associative: true);
+
+            foreach (is_array($decoded) ? $decoded : [] as $priceId => $majors) {
+                $prices[(string) $priceId] = array_values(array_map(intval(...), is_array($majors) ? $majors : [$majors]));
+            }
+
+            return $prices;
+        }
+
+        foreach (explode(',', $value) as $entry) {
+            $entry = trim($entry);
+            $priceId = trim(strstr($entry, ':', before_needle: true) ?: $entry);
+            $majors = str_contains($entry, ':') ? substr((string) strstr($entry, ':'), 1) : '1';
+
+            if ($priceId === '') {
+                continue;
+            }
+
+            $prices[$priceId] = array_values(array_filter(array_map(intval(...), explode('|', $majors)), fn (int $major) => $major > 0));
+        }
+
+        return $prices;
+    }
+
     /** @return int[] */
     public function majorsForPrice(string $priceId): array
     {

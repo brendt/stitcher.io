@@ -49,8 +49,11 @@ final class CustomerPageTest
     public function the_buy_button_opens_paddle_checkout(): void
     {
         $this->setUpLicensing();
+        // @mago-expect lint:no-literal-password
+        $clientToken = 'test_client_token';
+
         $this->container->singleton(MultitrackConfig::class, new MultitrackConfig(
-            paddleClientToken: 'test_client_token',
+            paddleClientToken: $clientToken,
             checkoutPriceId: 'pri_mtr1',
             priceLabel: '$59',
         ));

@@ -63,7 +63,20 @@ final readonly class PaddleWebhookHandler
 
         $mapped = array_filter($items, fn (array $item) => $this->config->majorsForPrice($item['priceId']) !== []);
 
-        if ($transactionId === '' || $mapped === []) {
+        if ($transactionId === '') {
+            $this->logger->warning('Ignored a Paddle transaction.completed event without a transaction id.');
+
+            return;
+        }
+
+        if ($mapped === []) {
+            $this->logger->warning(sprintf(
+                'Ignored Paddle transaction %s: none of its prices (%s) are in MULTITRACK_PADDLE_PRICES (%s).',
+                $transactionId,
+                implode(', ', array_column($items, 'priceId')) ?: 'no line items found',
+                implode(', ', array_keys($this->config->paddlePrices)) ?: 'empty',
+            ));
+
             return;
         }
 
