@@ -85,12 +85,12 @@ $files = [
         <div class="absolute top-60 -right-40 h-96 w-96 rounded-full bg-lane-video/10 blur-3xl"></div>
     </div>
 
-    <nav class="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="#" class="flex items-center gap-3 font-semibold text-zinc-900">
-            <img src="/multitrack/icon.svg" alt="" class="size-9"/>
+    <nav class="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-6">
+        <a href="#" class="flex min-w-0 items-center gap-3 font-semibold text-zinc-900">
+            <img src="/multitrack/icon.svg" alt="" class="size-9 shrink-0"/>
             Multitrack Recorder
         </a>
-        <a href="{{ $downloadUrl }}" class="rounded-full bg-zinc-900/5 px-4 py-2 text-sm font-medium text-zinc-900 ring-1 ring-zinc-900/10 transition hover:bg-zinc-900/10">
+        <a href="{{ $downloadUrl }}" class="shrink-0 rounded-full bg-zinc-900/5 px-4 py-2 text-sm font-medium text-zinc-900 ring-1 ring-zinc-900/10 transition hover:bg-zinc-900/10">
             Download
         </a>
     </nav>
@@ -132,7 +132,7 @@ $files = [
     <!-- Sources -->
     <section class="mx-auto max-w-6xl px-6 py-16 sm:py-24">
         <div class="mx-auto max-w-2xl text-center">
-            <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Record aything</h2>
+            <h2 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Record anything</h2>
         </div>
 
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -154,17 +154,17 @@ $files = [
             </p>
         </div>
 
-        <div class="rounded-2xl bg-zinc-100 p-2 shadow-xl ring-1 ring-zinc-900/10">
+        <div class="min-w-0 rounded-2xl bg-zinc-100 p-2 shadow-xl ring-1 ring-zinc-900/10">
             <div class="flex items-center gap-2 px-3 py-2">
-                <span class="size-3 rounded-full bg-[#ff5f57]"></span>
-                <span class="size-3 rounded-full bg-[#febc2e]"></span>
-                <span class="size-3 rounded-full bg-[#28c840]"></span>
-                <span class="ml-3 truncate font-mono text-xs text-zinc-500">~/Movies/Multitrack/2026-11-13 14-02-11 – Work</span>
+                <span class="size-3 shrink-0 rounded-full bg-[#ff5f57]"></span>
+                <span class="size-3 shrink-0 rounded-full bg-[#febc2e]"></span>
+                <span class="size-3 shrink-0 rounded-full bg-[#28c840]"></span>
+                <span class="ml-3 min-w-0 truncate font-mono text-xs text-zinc-500">~/Movies/Multitrack/2026-11-13 14-02-11 – Work</span>
             </div>
             <ul class="space-y-1 rounded-xl bg-white p-3 font-mono text-sm">
                 <li :foreach="$files as $file" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-zinc-900/5">
                     <span class="size-2.5 shrink-0 rounded-sm" :class="$file['color']"></span>
-                    <span class="truncate text-zinc-700">{{ $file['name'] }}</span>
+                    <span class="min-w-0 truncate text-zinc-700">{{ $file['name'] }}</span>
                 </li>
             </ul>
         </div>
@@ -195,11 +195,11 @@ $files = [
         </div>
 
         <div class="mt-12 grid gap-6 md:grid-cols-2">
-            <div class="flex flex-col rounded-3xl bg-zinc-50 p-8 ring-1 ring-zinc-900/10">
+            <div class="flex flex-col rounded-3xl bg-zinc-50 p-6 ring-1 ring-zinc-900/10 sm:p-8">
                 <h3 class="text-xl font-semibold text-zinc-900">Starter</h3>
                 <p class="mt-1 text-zinc-600">Everything you need for a simple recording.</p>
                 <p class="mt-6 flex items-baseline gap-2">
-                    <span class="text-5xl font-bold tracking-tight text-zinc-900">Free forever</span>
+                    <span class="text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl">Free forever</span>
                 </p>
                 <div class="mt-auto pt-6">
                     <ul class="space-y-3">
@@ -213,14 +213,14 @@ $files = [
                 </div>
             </div>
 
-            <div class="relative rounded-3xl bg-gradient-to-b from-lane-app/15 to-white p-8 ring-1 ring-lane-app/40">
+            <div class="relative rounded-3xl bg-gradient-to-b from-lane-app/15 to-white p-6 ring-1 ring-lane-app/40 sm:p-8">
                 <div class="flex items-center justify-between gap-4">
                     <h3 class="text-xl font-semibold text-zinc-900">Pro</h3>
                     <span class="rounded-full bg-lane-app/15 px-3 py-1 text-xs font-semibold tracking-wide text-lane-app uppercase">Buy once</span>
                 </div>
                 <p class="mt-1 text-zinc-600">For when one mic isn't enough.</p>
                 <p class="mt-6 flex items-baseline gap-2">
-                    <span class="text-5xl font-bold tracking-tight text-zinc-900">{{ $config->priceLabel }}</span>
+                    <span class="text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl">{{ $config->priceLabel }}</span>
                     <span class="text-zinc-500">once</span>
                 </p>
                 <ul class="mt-6 space-y-3">
