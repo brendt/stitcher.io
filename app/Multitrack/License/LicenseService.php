@@ -122,14 +122,17 @@ final readonly class LicenseService
             throw ApiError::trialUsed();
         }
 
-        $trial = Trial::create(
-            publicId: PublicId::generate('trial'),
-            machine: $machine,
-            major: $major,
-            createdAt: $this->now(),
-        );
+        // Sign within the transaction: if issuing the token fails, the trial isn't used up.
+        return $this->transaction->run(function () use ($machine, $major): string {
+            $trial = Trial::create(
+                publicId: PublicId::generate('trial'),
+                machine: $machine,
+                major: $major,
+                createdAt: $this->now(),
+            );
 
-        return $this->issuer->forTrial($trial);
+            return $this->issuer->forTrial($trial);
+        });
     }
 
     /** @param array<string, mixed> $payload */

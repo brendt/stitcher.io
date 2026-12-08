@@ -5,6 +5,7 @@ namespace Tests\Multitrack;
 use App\Multitrack\License\Models\Activation;
 use App\Multitrack\License\Signing\TokenSigner;
 use App\Multitrack\MultitrackConfig;
+use Tempest\Core\Environment;
 use Tempest\DateTime\DateTime;
 use Tempest\Http\Status;
 use Tempest\Testing\Test;
@@ -308,6 +309,22 @@ final class LicenseApiTest
             ->assertStatus(Status::SERVICE_UNAVAILABLE)
             ->assertHeaderContains('content-type', 'application/json')
             ->assertJsonContains(['code' => 'server_error']);
+    }
+
+    #[Test]
+    public function a_trial_that_could_not_be_signed_is_not_used_up(): void
+    {
+        $this->setUpLicensing();
+
+        // Production refuses to sign with the dev key.
+        $this->container->singleton(Environment::class, Environment::PRODUCTION);
+
+        $this->api('trial', ['machine' => self::MACHINE_A, 'app_version' => '1.0.0'])->assertStatus(Status::SERVICE_UNAVAILABLE);
+        $this->database->assertTableEmpty('multitrack_trials');
+
+        $this->container->singleton(Environment::class, Environment::TESTING);
+
+        $this->api('trial', ['machine' => self::MACHINE_A, 'app_version' => '1.0.0'])->assertStatus(Status::OK);
     }
 
     #[Test]
