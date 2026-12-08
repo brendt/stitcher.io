@@ -12,12 +12,14 @@ final readonly class DeployCommand
     use HasConsole;
 
     #[ConsoleCommand('deploy')]
-    public function __invoke(bool $backend = false): void
+    public function __invoke(bool $backend = false, bool $staging = false): void
     {
         $this->info('Starting deploy');
 
+        $folder = $staging ? 'staging.stitcher.io' : 'stitcher.io';
+
         $this->info('Pulling changes');
-        passthru("ssh forge@stitcher.io 'cd stitcher.io && git fetch origin && git reset --hard origin/main'");
+        passthru("ssh forge@stitcher.io 'cd {$folder} && git fetch origin && git reset --hard origin/main'");
         $this->success('Done');
 
         $deployScript = match (true) {
@@ -26,7 +28,7 @@ final readonly class DeployCommand
         };
 
         $this->info("Running deploy script `{$deployScript}`");
-        passthru("ssh forge@stitcher.io 'cd stitcher.io && bash app/Deploy/{$deployScript}'");
+        passthru("ssh forge@stitcher.io 'cd {$folder} && bash app/Deploy/{$deployScript}'");
 
         $this->success('Deploy success');
     }
