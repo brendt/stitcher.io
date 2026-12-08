@@ -17,9 +17,10 @@ final readonly class DeployCommand
         $this->info('Starting deploy');
 
         $folder = $staging ? 'staging.stitcher.io' : 'stitcher.io';
+        $branch = $staging ? 'staging' : 'main';
 
         $this->info('Pulling changes');
-        passthru("ssh forge@stitcher.io 'cd {$folder} && git fetch origin && git reset --hard origin/main'");
+        passthru("ssh forge@stitcher.io 'cd {$folder} && git fetch origin && git reset --hard origin/{$branch}'");
         $this->success('Done');
 
         $deployScript = match (true) {
