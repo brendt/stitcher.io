@@ -271,7 +271,13 @@ $files = [
 <footer class="border-t border-zinc-200">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-zinc-500 sm:flex-row">
         <p>Multitrack Recorder, made by <a href="/" class="text-zinc-700 hover:text-zinc-900">Brent Roose</a></p>
-        <a href="{{ $releasesUrl }}" class="hover:text-zinc-900">Releases on GitHub</a>
+        <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <a href="/multitrack/terms" class="hover:text-zinc-900">Terms</a>
+            <a href="/multitrack/privacy" class="hover:text-zinc-900">Privacy</a>
+            <a href="/multitrack/refunds" class="hover:text-zinc-900">Refunds</a>
+            <a href="/multitrack/license" class="hover:text-zinc-900">Your license</a>
+            <a href="{{ $releasesUrl }}" class="hover:text-zinc-900">Releases on GitHub</a>
+        </nav>
     </div>
 </footer>
 
