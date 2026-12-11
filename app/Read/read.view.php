@@ -26,20 +26,38 @@
     </div>
 
     <div id="read-mode" class="hidden fixed inset-0 z-50 bg-white flex-col">
-        {{-- Controls stay faded and blurred so they don't distract from the word, until hovered or focused with the keyboard. --}}
+        {{-- Controls are collapsed into a "⋯" button so they don't distract from the word. They expand on hover, on keyboard focus, or when the button is tapped (for touch screens). --}}
         <div
-            class="relative z-10 p-4 grid gap-3 max-w-xl w-full mx-auto opacity-30 blur-[2px] hover:opacity-100 hover:blur-none has-focus-visible:opacity-100 has-focus-visible:blur-none transition duration-300"
+            id="read-controls"
+            class="group/controls absolute top-0 right-0 z-20 p-4 flex flex-col items-end"
             style="padding-top: max(16px, env(safe-area-inset-top))"
         >
-            <div class="flex items-center justify-between gap-2 text-sm">
-                <span id="read-position" class="font-mono text-gray-500"></span>
-                <div class="flex gap-2">
-                    <button id="read-toggle" type="button" class="bg-gray-100 hover:bg-gray-200 font-semibold px-4 py-2 rounded-lg cursor-pointer">Pause</button>
-                    <button id="read-restart" type="button" class="bg-gray-100 hover:bg-gray-200 font-semibold px-4 py-2 rounded-lg cursor-pointer">Restart</button>
-                    <button id="read-stop" type="button" class="bg-gray-900 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer">Stop</button>
+            <button
+                id="read-controls-toggle"
+                type="button"
+                aria-label="Controls"
+                aria-haspopup="true"
+                class="w-10 h-10 rounded-full flex items-center justify-center gap-1 text-gray-400 hover:text-gray-900 hover:bg-gray-100 group-hover/controls:bg-gray-100 group-hover/controls:text-gray-900 group-data-open/controls:bg-gray-100 group-data-open/controls:text-gray-900 transition-colors cursor-pointer"
+            >
+                <span class="w-1 h-1 rounded-full bg-current"></span>
+                <span class="w-1 h-1 rounded-full bg-current"></span>
+                <span class="w-1 h-1 rounded-full bg-current"></span>
+            </button>
+
+            {{-- pt-2 instead of a margin, so there's no gap between button and panel where hover would be lost. --}}
+            <div class="pt-2 invisible opacity-0 -translate-y-1 scale-95 origin-top-right transition duration-150 group-hover/controls:visible group-hover/controls:opacity-100 group-hover/controls:translate-y-0 group-hover/controls:scale-100 group-data-open/controls:visible group-data-open/controls:opacity-100 group-data-open/controls:translate-y-0 group-data-open/controls:scale-100 group-has-[:focus-visible]/controls:visible group-has-[:focus-visible]/controls:opacity-100 group-has-[:focus-visible]/controls:translate-y-0 group-has-[:focus-visible]/controls:scale-100">
+                <div class="w-[22rem] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-lg ring-1 ring-gray-100 p-4 grid gap-4">
+                    <x-read-pace />
+                    <div class="flex items-center justify-between gap-2 text-sm">
+                        <span id="read-position" class="font-mono text-gray-500"></span>
+                        <div class="flex gap-2">
+                            <button id="read-toggle" type="button" class="bg-gray-100 hover:bg-gray-200 font-semibold px-3 py-2 rounded-lg cursor-pointer">Pause</button>
+                            <button id="read-restart" type="button" class="bg-gray-100 hover:bg-gray-200 font-semibold px-3 py-2 rounded-lg cursor-pointer">Restart</button>
+                            <button id="read-stop" type="button" class="bg-gray-900 text-white font-semibold px-3 py-2 rounded-lg cursor-pointer">Stop</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <x-read-pace />
         </div>
 
         {{-- The stage covers the whole screen so the word sits in its exact centre; guides and the paused hint are positioned around the word without taking up layout space. --}}
@@ -322,7 +340,31 @@
                 });
 
                 startButton.addEventListener('click', () => open());
-                stage.addEventListener('click', toggle);
+                let closedControls = false;
+
+                stage.addEventListener('click', () => {
+                    // A tap that only closed the controls shouldn't also start or pause reading.
+                    if (closedControls) {
+                        closedControls = false;
+                        return;
+                    }
+
+                    toggle();
+                });
+
+                // Touch screens have no hover: tapping "⋯" opens the controls, tapping anywhere else closes them again.
+                const controls = document.getElementById('read-controls');
+
+                document.getElementById('read-controls-toggle').addEventListener('click', () => {
+                    controls.toggleAttribute('data-open');
+                });
+
+                document.addEventListener('pointerdown', (event) => {
+                    if (controls.contains(event.target) || !controls.hasAttribute('data-open')) return;
+
+                    controls.removeAttribute('data-open');
+                    closedControls = stage.contains(event.target);
+                });
                 toggleButton.addEventListener('click', toggle);
                 document.getElementById('read-restart').addEventListener('click', () => {
                     index = 0;
