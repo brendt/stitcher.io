@@ -61,6 +61,8 @@
             (() => {
                 const STORAGE_TEXT = 'read.text';
                 const STORAGE_WPM = 'read.wpm';
+                const STORAGE_POSITION = 'read.position';
+                const STORAGE_OPEN = 'read.open';
 
                 const textarea = document.getElementById('read-text');
                 const startButton = document.getElementById('read-start');
@@ -124,6 +126,7 @@
                     progress.style.width = percentage;
                     handle.style.left = percentage;
                     position.textContent = (index + 1) + ' / ' + words.length;
+                    localStorage.setItem(STORAGE_POSITION, index);
                 };
 
                 const delayFor = (word) => {
@@ -179,16 +182,23 @@
                     render();
                 };
 
-                const open = () => {
+                const open = (startAt = 0, autoplay = true) => {
                     words = textarea.value.split(/\s+/).filter(Boolean);
 
                     if (!words.length) return;
 
-                    index = 0;
+                    index = Math.max(0, Math.min(words.length - 1, Number(startAt) || 0));
                     mode.classList.remove('hidden');
                     mode.classList.add('flex');
                     document.documentElement.classList.add('overflow-hidden');
-                    play();
+                    localStorage.setItem(STORAGE_OPEN, '1');
+
+                    if (autoplay) {
+                        play();
+                    } else {
+                        render();
+                        pause();
+                    }
                 };
 
                 const close = () => {
@@ -196,6 +206,7 @@
                     mode.classList.add('hidden');
                     mode.classList.remove('flex');
                     document.documentElement.classList.remove('overflow-hidden');
+                    localStorage.removeItem(STORAGE_OPEN);
                     textarea.focus();
                 };
 
@@ -249,6 +260,7 @@
                 startButton.disabled = !textarea.value.trim();
 
                 textarea.addEventListener('input', () => {
+                    localStorage.removeItem(STORAGE_POSITION);
                     localStorage.setItem(STORAGE_TEXT, textarea.value);
                     startButton.disabled = !textarea.value.trim();
                 });
@@ -291,7 +303,7 @@
                     });
                 });
 
-                startButton.addEventListener('click', open);
+                startButton.addEventListener('click', () => open());
                 stage.addEventListener('click', toggle);
                 toggleButton.addEventListener('click', toggle);
                 document.getElementById('read-restart').addEventListener('click', () => {
@@ -320,6 +332,10 @@
                         changeWpm(-25);
                     }
                 });
+
+                if (localStorage.getItem(STORAGE_OPEN)) {
+                    open(localStorage.getItem(STORAGE_POSITION), false);
+                }
             })();
         </script>
     </x-slot>
