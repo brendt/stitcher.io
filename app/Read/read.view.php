@@ -26,11 +26,20 @@
     </div>
 
     <div id="read-mode" class="hidden fixed inset-0 z-50 bg-white flex-col">
-        <div id="read-scrubber" class="group relative py-2 -mb-2 z-10 cursor-pointer touch-none select-none">
-            <div class="relative h-1 group-hover:h-2 group-data-scrubbing:h-2 bg-gray-100 transition-[height]">
-                <div id="read-progress" class="h-full bg-primary" style="width: 0"></div>
-                <div id="read-handle" class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary shadow scale-0 group-hover:scale-100 group-data-scrubbing:scale-100 transition-transform" style="left: 0"></div>
+        {{-- Controls stay faded and blurred so they don't distract from the word, until hovered or focused with the keyboard. --}}
+        <div
+            class="relative z-10 p-4 grid gap-3 max-w-xl w-full mx-auto opacity-30 blur-[2px] hover:opacity-100 hover:blur-none has-focus-visible:opacity-100 has-focus-visible:blur-none transition duration-300"
+            style="padding-top: max(16px, env(safe-area-inset-top))"
+        >
+            <div class="flex items-center justify-between gap-2 text-sm">
+                <span id="read-position" class="font-mono text-gray-500"></span>
+                <div class="flex gap-2">
+                    <button id="read-toggle" type="button" class="bg-gray-100 hover:bg-gray-200 font-semibold px-4 py-2 rounded-lg cursor-pointer">Pause</button>
+                    <button id="read-restart" type="button" class="bg-gray-100 hover:bg-gray-200 font-semibold px-4 py-2 rounded-lg cursor-pointer">Restart</button>
+                    <button id="read-stop" type="button" class="bg-gray-900 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer">Stop</button>
+                </div>
             </div>
+            <x-read-pace />
         </div>
 
         {{-- The stage covers the whole screen so the word sits in its exact centre; guides and the paused hint are positioned around the word without taking up layout space. --}}
@@ -43,15 +52,14 @@
             </div>
         </div>
 
-        <div class="relative z-10 mt-auto p-4 grid gap-3 max-w-xl w-full mx-auto" style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
-            <x-read-pace />
-            <div class="flex items-center justify-between gap-2 text-sm">
-                <span id="read-position" class="font-mono text-gray-500"></span>
-                <div class="flex gap-2">
-                    <button id="read-toggle" type="button" class="bg-gray-100 hover:bg-gray-200 font-semibold px-4 py-2 rounded-lg cursor-pointer">Pause</button>
-                    <button id="read-restart" type="button" class="bg-gray-100 hover:bg-gray-200 font-semibold px-4 py-2 rounded-lg cursor-pointer">Restart</button>
-                    <button id="read-stop" type="button" class="bg-gray-900 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer">Stop</button>
-                </div>
+        <div
+            id="read-scrubber"
+            class="group relative z-10 mt-auto pt-4 cursor-pointer touch-none select-none"
+            style="padding-bottom: max(16px, env(safe-area-inset-bottom))"
+        >
+            <div class="relative h-1 group-hover:h-2 group-data-scrubbing:h-2 bg-gray-100 transition-[height]">
+                <div id="read-progress" class="h-full bg-primary" style="width: 0"></div>
+                <div id="read-handle" class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary shadow scale-0 group-hover:scale-100 group-data-scrubbing:scale-100 transition-transform" style="left: 0"></div>
             </div>
         </div>
     </div>
