@@ -1,28 +1,54 @@
-<x-base title="Speed reader" :footer="false">
-    <div class="max-w-3xl mx-auto grid gap-4 p-2">
-        <h1 class="text-2xl font-bold">Speed reader</h1>
+<!doctype html>
+<html lang="en" class="h-dvh bg-white">
+<head>
+    <title>Speed reader | stitcher.io</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <meta name="theme-color" content="#ffffff">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <x-vite-tags entrypoint="app/main.entrypoint.css"/>
+</head>
+<body class="h-full antialiased text-gray-900 selection:bg-primary/20">
+    {{-- The paste screen mirrors the reading screen: a plain white page, the title in the top-left where the "⋯" button sits on the right while reading, and a thin line along the bottom where the progress bar goes. --}}
+    <div class="h-full flex flex-col">
+        <header class="flex items-center justify-between gap-4 px-4 pt-4" style="padding-top: max(16px, env(safe-area-inset-top))">
+            <h1 class="h-10 flex items-center font-mono text-lg text-gray-900">sp<span class="text-primary font-bold">e</span>ed reader</h1>
+            <button
+                id="read-clear"
+                type="button"
+                class="h-10 px-3 rounded-lg text-sm font-semibold text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors cursor-pointer invisible"
+            >Clear</button>
+        </header>
 
-        <textarea
-            id="read-text"
-            rows="14"
-            placeholder="Paste your text here…"
-            class="w-full bg-white rounded-xl shadow-sm p-4 text-base leading-relaxed outline-none focus:ring-2 focus:ring-primary resize-y"
-        ></textarea>
+        <main class="flex-1 min-h-0 flex px-4 py-6">
+            <textarea
+                id="read-text"
+                placeholder="Paste your text here…"
+                class="flex-1 max-w-2xl mx-auto bg-transparent text-lg leading-relaxed placeholder:text-gray-300 caret-primary outline-none resize-none"
+                autofocus
+            ></textarea>
+        </main>
 
-        <div class="bg-white rounded-xl shadow-sm p-4">
-            <x-read-pace />
-        </div>
-
-        <button
-            id="read-start"
-            type="button"
-            class="bg-primary text-white font-bold py-3 rounded-xl shadow-sm disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
-            disabled
-        >Start reading</button>
-
-        <p class="text-sm text-gray-500 text-center">
-            While reading: <kbd>space</kbd> to pause, <kbd>←</kbd> <kbd>→</kbd> to step, <kbd>↑</kbd> <kbd>↓</kbd> to change pace, <kbd>esc</kbd> to stop.
-        </p>
+        <footer style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
+            <div class="h-1 bg-gray-100"></div>
+            <div class="max-w-2xl mx-auto px-4 pt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <span id="read-stats" class="font-mono text-sm text-gray-500"></span>
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <x-read-pace />
+                    <button
+                        id="read-start"
+                        type="button"
+                        class="bg-gray-900 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                        disabled
+                    >Start reading</button>
+                </div>
+            </div>
+            <p class="hidden sm:block max-w-2xl mx-auto px-4 pt-3 text-xs text-gray-400">
+                While reading: space to pause, ← → to step, ↑ ↓ to change pace, esc to stop.
+            </p>
+        </footer>
     </div>
 
     <div id="read-mode" class="hidden fixed inset-0 z-50 bg-white flex-col">
@@ -82,7 +108,6 @@
         </div>
     </div>
 
-    <x-slot name="scripts">
         <script>
             (() => {
                 const STORAGE_TEXT = 'read.text';
@@ -92,6 +117,8 @@
 
                 const textarea = document.getElementById('read-text');
                 const startButton = document.getElementById('read-start');
+                const clearButton = document.getElementById('read-clear');
+                const stats = document.getElementById('read-stats');
                 const MIN_WPM = 50;
                 const MAX_WPM = 1500;
                 const wpmLabels = document.querySelectorAll('.read-wpm-value');
@@ -113,10 +140,24 @@
                 let timer = null;
                 let playing = false;
 
+                const countWords = () => textarea.value.split(/\s+/).filter(Boolean).length;
+
+                const updatePasteScreen = () => {
+                    const count = countWords();
+                    const minutes = Math.round(count / wpm);
+
+                    stats.textContent = count === 0
+                        ? ''
+                        : count.toLocaleString() + (count === 1 ? ' word' : ' words') + ' · ' + (minutes === 0 ? 'under a minute' : '~' + minutes + ' min');
+                    startButton.disabled = count === 0;
+                    clearButton.classList.toggle('invisible', textarea.value === '');
+                };
+
                 const setWpm = (value) => {
                     wpm = Math.max(MIN_WPM, Math.min(MAX_WPM, Number(value) || 300));
                     wpmLabels.forEach((label) => label.textContent = wpm);
                     localStorage.setItem(STORAGE_WPM, wpm);
+                    updatePasteScreen();
                 };
 
                 // The letter the eye should focus on, roughly a third into the word.
@@ -297,12 +338,17 @@
 
                 textarea.value = localStorage.getItem(STORAGE_TEXT) ?? '';
                 setWpm(localStorage.getItem(STORAGE_WPM) ?? 300);
-                startButton.disabled = !textarea.value.trim();
 
                 textarea.addEventListener('input', () => {
                     localStorage.removeItem(STORAGE_POSITION);
                     localStorage.setItem(STORAGE_TEXT, textarea.value);
-                    startButton.disabled = !textarea.value.trim();
+                    updatePasteScreen();
+                });
+
+                clearButton.addEventListener('click', () => {
+                    textarea.value = '';
+                    textarea.dispatchEvent(new Event('input'));
+                    textarea.focus();
                 });
 
                 textarea.addEventListener('keydown', (event) => {
@@ -403,5 +449,5 @@
                 }
             })();
         </script>
-    </x-slot>
-</x-base>
+</body>
+</html>
