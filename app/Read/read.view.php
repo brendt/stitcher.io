@@ -33,14 +33,17 @@
             </div>
         </div>
 
-        <div id="read-stage" class="flex-1 flex flex-col items-center justify-center select-none cursor-pointer px-4">
-            <div class="w-px h-4 bg-gray-300"></div>
-            <div id="read-word" class="font-mono text-4xl sm:text-6xl py-6 whitespace-pre"></div>
-            <div class="w-px h-4 bg-gray-300"></div>
-            <div id="read-paused" class="mt-6 text-sm text-gray-400 invisible">Paused — tap or press space to continue</div>
+        {{-- The stage covers the whole screen so the word sits in its exact centre; guides and the paused hint are positioned around the word without taking up layout space. --}}
+        <div id="read-stage" class="absolute inset-0 flex items-center justify-center select-none cursor-pointer px-4">
+            <div class="relative">
+                <div class="absolute bottom-full left-1/2 w-px h-4 bg-gray-300"></div>
+                <div id="read-word" class="font-mono text-4xl sm:text-6xl leading-none py-6 whitespace-pre"></div>
+                <div class="absolute top-full left-1/2 w-px h-4 bg-gray-300"></div>
+                <div id="read-paused" class="absolute top-full mt-10 left-1/2 -translate-x-1/2 whitespace-nowrap text-sm text-gray-400 invisible">Paused — tap or press space to continue</div>
+            </div>
         </div>
 
-        <div class="p-4 grid gap-3 max-w-xl w-full mx-auto" style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
+        <div class="relative z-10 mt-auto p-4 grid gap-3 max-w-xl w-full mx-auto" style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
             <x-read-pace />
             <div class="flex items-center justify-between gap-2 text-sm">
                 <span id="read-position" class="font-mono text-gray-500"></span>
