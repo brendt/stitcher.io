@@ -178,7 +178,17 @@
                 const pause = () => {
                     playing = false;
                     clearTimeout(timer);
-                    toggleButton.textContent = index >= words.length - 1 ? 'Replay' : 'Resume';
+                    if (index >= words.length - 1) {
+                        toggleButton.textContent = 'Replay';
+                        pausedElement.textContent = 'Finished — press space to read again';
+                    } else if (index === 0) {
+                        toggleButton.textContent = 'Start';
+                        pausedElement.textContent = 'Press space to start';
+                    } else {
+                        toggleButton.textContent = 'Resume';
+                        pausedElement.textContent = 'Paused — tap or press space to continue';
+                    }
+
                     pausedElement.classList.remove('invisible');
                 };
 
@@ -190,7 +200,8 @@
                     render();
                 };
 
-                const open = (startAt = 0, autoplay = true) => {
+                // Opens paused: reading only starts once the reader presses space (or taps the word).
+                const open = (startAt = 0) => {
                     words = textarea.value.split(/\s+/).filter(Boolean);
 
                     if (!words.length) return;
@@ -204,12 +215,8 @@
                     // Don't leave focus on the start button (or textarea) behind the overlay, it would swallow key presses.
                     document.activeElement?.blur();
 
-                    if (autoplay) {
-                        play();
-                    } else {
-                        render();
-                        pause();
-                    }
+                    render();
+                    pause();
                 };
 
                 const close = () => {
@@ -346,7 +353,7 @@
                 });
 
                 if (localStorage.getItem(STORAGE_OPEN)) {
-                    open(localStorage.getItem(STORAGE_POSITION), false);
+                    open(localStorage.getItem(STORAGE_POSITION));
                 }
             })();
         </script>
