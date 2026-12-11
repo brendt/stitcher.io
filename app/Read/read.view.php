@@ -9,12 +9,8 @@
             class="w-full bg-white rounded-xl shadow-sm p-4 text-base leading-relaxed outline-none focus:ring-2 focus:ring-primary resize-y"
         ></textarea>
 
-        <div class="bg-white rounded-xl shadow-sm p-4 grid gap-2">
-            <label for="read-wpm" class="flex justify-between text-sm text-gray-600">
-                <span>Pace</span>
-                <span><span class="read-wpm-value font-mono font-semibold text-gray-900">300</span> words per minute</span>
-            </label>
-            <input id="read-wpm" type="range" min="100" max="1000" step="25" value="300" class="w-full accent-primary">
+        <div class="bg-white rounded-xl shadow-sm p-4">
+            <x-read-pace />
         </div>
 
         <button
@@ -25,7 +21,7 @@
         >Start reading</button>
 
         <p class="text-sm text-gray-500 text-center">
-            While reading: <kbd>space</kbd> to pause, <kbd>←</kbd> <kbd>→</kbd> to step, <kbd>esc</kbd> to stop.
+            While reading: <kbd>space</kbd> to pause, <kbd>←</kbd> <kbd>→</kbd> to step, <kbd>↑</kbd> <kbd>↓</kbd> to change pace, <kbd>esc</kbd> to stop.
         </p>
     </div>
 
@@ -45,13 +41,7 @@
         </div>
 
         <div class="p-4 grid gap-3 max-w-xl w-full mx-auto" style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
-            <div class="grid gap-1">
-                <label for="read-wpm-live" class="flex justify-between text-sm text-gray-600">
-                    <span>Pace</span>
-                    <span><span class="read-wpm-value font-mono font-semibold text-gray-900">300</span> wpm</span>
-                </label>
-                <input id="read-wpm-live" type="range" min="100" max="1000" step="25" value="300" class="w-full accent-primary">
-            </div>
+            <x-read-pace />
             <div class="flex items-center justify-between gap-2 text-sm">
                 <span id="read-position" class="font-mono text-gray-500"></span>
                 <div class="flex gap-2">
@@ -71,7 +61,8 @@
 
                 const textarea = document.getElementById('read-text');
                 const startButton = document.getElementById('read-start');
-                const sliders = [document.getElementById('read-wpm'), document.getElementById('read-wpm-live')];
+                const MIN_WPM = 50;
+                const MAX_WPM = 1500;
                 const wpmLabels = document.querySelectorAll('.read-wpm-value');
                 const mode = document.getElementById('read-mode');
                 const stage = document.getElementById('read-stage');
@@ -92,8 +83,7 @@
                 let playing = false;
 
                 const setWpm = (value) => {
-                    wpm = Number(value);
-                    sliders.forEach((slider) => slider.value = wpm);
+                    wpm = Math.max(MIN_WPM, Math.min(MAX_WPM, Number(value) || 300));
                     wpmLabels.forEach((label) => label.textContent = wpm);
                     localStorage.setItem(STORAGE_WPM, wpm);
                 };
@@ -264,10 +254,39 @@
                     if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) open();
                 });
 
-                sliders.forEach((slider) => slider.addEventListener('input', () => {
-                    setWpm(slider.value);
+                const changeWpm = (amount) => {
+                    setWpm(wpm + amount);
                     schedule();
-                }));
+                };
+
+                // Pace buttons: one step per press, and holding one keeps stepping, faster the longer it's held.
+                document.querySelectorAll('[data-pace-step]').forEach((button) => {
+                    const amount = Number(button.dataset.paceStep);
+                    let repeat = null;
+
+                    const stop = () => clearTimeout(repeat);
+
+                    button.addEventListener('pointerdown', (event) => {
+                        event.preventDefault();
+                        changeWpm(amount);
+
+                        let delay = 400;
+                        const tick = () => {
+                            changeWpm(amount);
+                            delay = Math.max(60, delay * 0.8);
+                            repeat = setTimeout(tick, delay);
+                        };
+
+                        repeat = setTimeout(tick, delay);
+                    });
+
+                    ['pointerup', 'pointerleave', 'pointercancel'].forEach((name) => button.addEventListener(name, stop));
+
+                    // Keyboard activation (enter/space on a focused button) doesn't fire pointer events.
+                    button.addEventListener('click', (event) => {
+                        if (event.detail === 0) changeWpm(amount);
+                    });
+                });
 
                 startButton.addEventListener('click', open);
                 stage.addEventListener('click', toggle);
@@ -286,10 +305,16 @@
                         toggle();
                     } else if (event.key === 'Escape') {
                         close();
-                    } else if (event.key === 'ArrowLeft' && event.target.type !== 'range') {
+                    } else if (event.key === 'ArrowLeft') {
                         step(-1);
-                    } else if (event.key === 'ArrowRight' && event.target.type !== 'range') {
+                    } else if (event.key === 'ArrowRight') {
                         step(1);
+                    } else if (event.key === 'ArrowUp') {
+                        event.preventDefault();
+                        changeWpm(25);
+                    } else if (event.key === 'ArrowDown') {
+                        event.preventDefault();
+                        changeWpm(-25);
                     }
                 });
             })();
