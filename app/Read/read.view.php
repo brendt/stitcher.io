@@ -193,6 +193,9 @@
                     document.documentElement.classList.add('overflow-hidden');
                     localStorage.setItem(STORAGE_OPEN, '1');
 
+                    // Don't leave focus on the start button (or textarea) behind the overlay, it would swallow key presses.
+                    document.activeElement?.blur();
+
                     if (autoplay) {
                         play();
                     } else {
@@ -315,7 +318,8 @@
                 document.addEventListener('keydown', (event) => {
                     if (!isOpen()) return;
 
-                    if (event.key === ' ' && event.target.tagName !== 'BUTTON') {
+                    // Handled regardless of focus: preventDefault also stops a focused button from being "clicked" by space.
+                    if (event.key === ' ') {
                         event.preventDefault();
                         toggle();
                     } else if (event.key === 'Escape') {
