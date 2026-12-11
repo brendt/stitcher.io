@@ -64,7 +64,7 @@
         <div id="read-stage" class="absolute inset-0 flex items-center justify-center select-none cursor-pointer px-4">
             <div class="relative">
                 <div class="absolute bottom-full left-1/2 w-px h-4 bg-gray-300"></div>
-                <div id="read-word" class="font-mono text-4xl sm:text-6xl leading-none py-6 whitespace-pre"></div>
+                <div id="read-word" class="font-mono text-4xl sm:text-6xl leading-none py-6 whitespace-pre transition duration-200 data-paused:opacity-40 data-paused:blur-[2px]"></div>
                 <div class="absolute top-full left-1/2 w-px h-4 bg-gray-300"></div>
                 <div id="read-paused" class="absolute top-full mt-10 left-1/2 -translate-x-1/2 whitespace-nowrap text-sm text-gray-400 invisible">Paused — tap or press space to continue</div>
             </div>
@@ -189,6 +189,7 @@
                     playing = true;
                     toggleButton.textContent = 'Pause';
                     pausedElement.classList.add('invisible');
+                    delete wordElement.dataset.paused;
                     render();
                     schedule();
                 };
@@ -208,6 +209,7 @@
                     }
 
                     pausedElement.classList.remove('invisible');
+                    wordElement.dataset.paused = '';
                 };
 
                 const toggle = () => playing ? pause() : play();
@@ -265,6 +267,8 @@
                     event.preventDefault();
                     scrubber.setPointerCapture(event.pointerId);
                     scrubber.dataset.scrubbing = '';
+                    // Show the word sharply while scrubbing, even when paused, so you can see where you are.
+                    delete wordElement.dataset.paused;
                     wasPlaying = playing;
                     playing = false;
                     clearTimeout(timer);
