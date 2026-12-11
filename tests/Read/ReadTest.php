@@ -20,6 +20,7 @@ final class ReadTest
             ->assertSee('id="read-text"')
             ->assertSee('id="read-start"')
             ->assertSee('id="read-wpm"')
+            ->assertSee('id="read-scrubber"')
             ->assertSee('wordElement.replaceChildren(')
             ->assertSee("localStorage.getItem(STORAGE_TEXT) ?? ''");
     }

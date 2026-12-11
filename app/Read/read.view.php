@@ -30,8 +30,11 @@
     </div>
 
     <div id="read-mode" class="hidden fixed inset-0 z-50 bg-white flex-col">
-        <div class="h-1 bg-gray-100">
-            <div id="read-progress" class="h-full bg-primary transition-[width] duration-100" style="width: 0"></div>
+        <div id="read-scrubber" class="group relative py-2 -mb-2 z-10 cursor-pointer touch-none select-none">
+            <div class="relative h-1 group-hover:h-2 group-data-scrubbing:h-2 bg-gray-100 transition-[height]">
+                <div id="read-progress" class="h-full bg-primary" style="width: 0"></div>
+                <div id="read-handle" class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary shadow scale-0 group-hover:scale-100 group-data-scrubbing:scale-100 transition-transform" style="left: 0"></div>
+            </div>
         </div>
 
         <div id="read-stage" class="flex-1 flex flex-col items-center justify-center select-none cursor-pointer px-4">
@@ -75,6 +78,8 @@
                 const wordElement = document.getElementById('read-word');
                 const pausedElement = document.getElementById('read-paused');
                 const progress = document.getElementById('read-progress');
+                const handle = document.getElementById('read-handle');
+                const scrubber = document.getElementById('read-scrubber');
                 const position = document.getElementById('read-position');
                 const toggleButton = document.getElementById('read-toggle');
                 const focusElement = document.createElement('span');
@@ -122,7 +127,9 @@
                         after.padEnd(width, ' '),
                     );
 
-                    progress.style.width = words.length ? ((index + 1) / words.length * 100) + '%' : '0';
+                    const percentage = words.length ? ((index + 1) / words.length * 100) + '%' : '0';
+                    progress.style.width = percentage;
+                    handle.style.left = percentage;
                     position.textContent = (index + 1) + ' / ' + words.length;
                 };
 
@@ -200,6 +207,49 @@
                 };
 
                 const isOpen = () => !mode.classList.contains('hidden');
+
+                // Scrubbing: drag along the progress bar to jump through the text, like a video timeline.
+                let wasPlaying = false;
+
+                const scrubTo = (event) => {
+                    const bounds = scrubber.getBoundingClientRect();
+                    const ratio = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+
+                    index = Math.max(0, Math.min(words.length - 1, Math.round(ratio * words.length) - 1));
+                    render();
+                };
+
+                scrubber.addEventListener('pointerdown', (event) => {
+                    if (!words.length) return;
+
+                    event.preventDefault();
+                    scrubber.setPointerCapture(event.pointerId);
+                    scrubber.dataset.scrubbing = '';
+                    wasPlaying = playing;
+                    playing = false;
+                    clearTimeout(timer);
+                    scrubTo(event);
+                });
+
+                scrubber.addEventListener('pointermove', (event) => {
+                    if (scrubber.hasPointerCapture(event.pointerId)) scrubTo(event);
+                });
+
+                const endScrub = (event) => {
+                    if (!scrubber.hasPointerCapture(event.pointerId)) return;
+
+                    scrubber.releasePointerCapture(event.pointerId);
+                    delete scrubber.dataset.scrubbing;
+
+                    if (wasPlaying && words.length - 1 > index) {
+                        play();
+                    } else {
+                        pause();
+                    }
+                };
+
+                scrubber.addEventListener('pointerup', endScrub);
+                scrubber.addEventListener('pointercancel', endScrub);
 
                 textarea.value = localStorage.getItem(STORAGE_TEXT) ?? '';
                 setWpm(localStorage.getItem(STORAGE_WPM) ?? 300);
