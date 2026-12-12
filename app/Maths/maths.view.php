@@ -443,10 +443,9 @@
                     const table = state.tables[random(0, state.tables.length - 1)];
                     const other = random(1, 10);
 
+                    // The number of the chosen table is always on the right: "7 × 6" and "42 ÷ 6" when practising 6.
                     if (Math.random() < 0.5) {
-                        next = Math.random() < 0.5
-                            ? { text: `${table} × ${other}`, result: table * other }
-                            : { text: `${other} × ${table}`, result: table * other };
+                        next = { text: `${other} × ${table}`, result: table * other };
                     } else {
                         next = { text: `${table * other} ÷ ${table}`, result: other };
                     }
