@@ -44,7 +44,7 @@
 
         /* Room for the scrollbar next to the stickers: overlay scrollbars (macOS) ignore scrollbar-gutter, so padding keeps them apart. */
         .maths-sticker-list {
-            padding-right: 1rem;
+            padding: 0.25rem 1rem 0.25rem 0.25rem;
             scrollbar-gutter: stable;
             scrollbar-width: thin;
         }
@@ -148,13 +148,13 @@
 
         {{-- Sticker paper: stickers to buy on the left, the paper on the right. Tap a sticker to pick it, then tap the paper to stick it. Stuck stickers can be dragged around. --}}
         <main id="maths-paper-view" class="hidden flex-1 min-h-0 gap-4 p-4" style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
-            <aside class="maths-sticker-list w-32 shrink-0 overflow-y-auto flex flex-col gap-3">
+            <aside class="maths-sticker-list w-36 shrink-0 overflow-y-auto flex flex-col gap-3">
                 <button
                     :foreach="$stickers as $sticker"
                     type="button"
                     :data-maths-sticker="$sticker->emoji"
                     :data-price="$sticker->price"
-                    class="flex flex-col items-center gap-1 py-3 rounded-2xl bg-white shadow-sm cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:cursor-not-allowed"
+                    class="flex flex-col items-center gap-1 px-4 py-3 rounded-2xl bg-white shadow-sm cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:cursor-not-allowed"
                 >
                     <span class="sticker text-5xl">{{ $sticker->emoji }}</span>
                     <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $sticker->price }}</span>
