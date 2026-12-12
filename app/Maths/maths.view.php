@@ -423,6 +423,9 @@
             let answer = '';
             let solving = false;
 
+            // A sum that's right the first time is worth 2 points, otherwise 1.
+            let firstTry = true;
+
             const renderTables = () => {
                 tableButtons.forEach((button) => {
                     const active = state.tables.includes(Number(button.dataset.mathsTable));
@@ -456,6 +459,7 @@
                 question = next;
                 answer = '';
                 solving = false;
+                firstTry = true;
                 answerElement.removeAttribute('data-correct');
                 questionElement.textContent = question.text;
                 renderAnswer();
@@ -587,12 +591,14 @@
 
                 if (Number(answer) === question.result) {
                     solving = true;
-                    state.points += 1;
+                    const reward = firstTry ? 2 : 1;
+                    state.points += reward;
                     state.solved += 1;
                     save();
                     renderPoints();
 
                     answerElement.setAttribute('data-correct', '');
+                    rewardElement.textContent = `+${reward} 🪙`;
                     rewardElement.classList.remove('hidden', 'maths-float');
                     void rewardElement.offsetWidth;
                     rewardElement.classList.add('maths-float');
@@ -609,6 +615,7 @@
                     return;
                 }
 
+                firstTry = false;
                 sumElement.classList.remove('maths-shake');
                 void sumElement.offsetWidth;
                 sumElement.classList.add('maths-shake');
