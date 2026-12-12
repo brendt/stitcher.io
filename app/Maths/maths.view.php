@@ -890,6 +890,17 @@
             renderPaper();
             nextQuestion();
             showView(state.view);
+
+            // For testing: open the page with ?cadeau, or call spawnGift() in the console, to get a gift right away.
+            window.spawnGift = spawnGift;
+
+            const url = new URL(location.href);
+
+            if (url.searchParams.has('cadeau')) {
+                url.searchParams.delete('cadeau');
+                history.replaceState(null, '', url);
+                spawnGift();
+            }
         })();
     </script>
 </body>
