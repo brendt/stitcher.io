@@ -24,7 +24,7 @@ final class MathsTest
     public function the_maths_trainer_requires_a_login(): void
     {
         $this->http
-            ->get('/maths')
+            ->get('/wiskunde')
             ->assertRedirect(uri([AuthController::class, 'auth']));
     }
 
@@ -35,7 +35,7 @@ final class MathsTest
         $this->container->get(Authenticator::class)->authenticate($user);
 
         $this->http
-            ->get('/maths')
+            ->get('/wiskunde')
             ->assertOk()
             ->assertSee('data-maths-tab="paper"')
             ->assertSee('data-maths-table="2"')

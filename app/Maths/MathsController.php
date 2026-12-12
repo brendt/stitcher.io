@@ -13,7 +13,7 @@ use function Tempest\View\view;
 #[Admin]
 final readonly class MathsController
 {
-    #[Get('/maths')]
+    #[Get('/wiskunde')]
     public function __invoke(): View
     {
         return view('maths.view.php', stickers: Sticker::all());
