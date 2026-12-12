@@ -389,7 +389,7 @@
                     >
                         <span :if="$item->tag !== null" class="maths-special-tag">{{ $item->tag }}</span>
                         <span class="sticker relative inline-block text-5xl"></span>
-                        <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $item->price }}</span>
+                        <span class="maths-price font-mono text-sm font-bold text-gray-600">🪙 {{ $item->price }}</span>
                     </button>
                 </div>
 
@@ -407,7 +407,7 @@
                 >
                     <span :if="$item->tag !== null" class="maths-special-tag">{{ $item->tag }}</span>
                     <span class="sticker relative inline-block text-5xl"></span>
-                    <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $item->price }}</span>
+                    <span class="maths-price font-mono text-sm font-bold text-gray-600">🪙 {{ $item->price }}</span>
                 </button>
             </aside>
 
@@ -513,6 +513,14 @@
                 tiredEvery: [25, 35], // correct answers per lost step: a random number in this range, drawn per pet and per step
                 treat: 2, // steps a treat gives back
                 chance: 0.2, // chance per correct answer that a pet with energy finds 1 point
+                priceStep: 20, // a new pet costs this much more for every pet he already has
+            };
+
+            // What an item costs right now: pets get more expensive the more pets there are.
+            const priceOf = (button) => {
+                const price = Number(button.dataset.price);
+
+                return button.dataset.kind === 'pet' ? price + PET.priceStep * state.pets.length : price;
             };
             const pools = Object.fromEntries(shopButtons.map((button) => [button.dataset.shopItem, JSON.parse(button.dataset.pool)]));
             const buttonFor = (id) => shopButtons.find((button) => button.dataset.shopItem === id);
@@ -569,7 +577,7 @@
             // Why an item can't be bought right now, or null when it can.
             const blockedReason = (button) => {
                 const kind = button.dataset.kind;
-                const price = Number(button.dataset.price);
+                const price = priceOf(button);
 
                 if (kind === 'pet' && state.pets.length >= PET.max) return `Je hebt al ${PET.max} huisdieren`;
                 if (kind === 'food' && state.pets.length === 0) return 'Je hebt nog geen huisdier';
@@ -584,6 +592,7 @@
 
                 shopButtons.forEach((button) => {
                     button.toggleAttribute('data-poor', blockedReason(button) !== null);
+                    button.querySelector('.maths-price').textContent = `🪙 ${priceOf(button)}`;
                 });
             };
 
@@ -1021,7 +1030,7 @@
                 const id = button.dataset.shopItem;
                 const emoji = state.shop[id];
 
-                state.points -= Number(button.dataset.price);
+                state.points -= priceOf(button);
                 refill(id);
                 renderShop();
                 renderPoints();
@@ -1195,6 +1204,7 @@
 
                     state.pets.push({ emoji: buy(), steps: PET.steps, tiredIn: tiredIn() });
                     save();
+                    renderPoints();
                     renderPets();
                     hop(state.pets.length - 1);
 
