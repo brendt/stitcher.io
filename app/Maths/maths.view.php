@@ -344,9 +344,15 @@
                     <span class="hidden group-data-active/table:flex absolute -top-1.5 -right-1.5 w-5 h-5 items-center justify-center rounded-full bg-green-500 border-2 border-white text-white text-[10px] no-underline">✓</span>
                 </button>
             </div>
-            <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-100">
-                <span class="text-2xl">🪙</span>
-                <span id="maths-points" class="font-mono text-2xl font-bold tabular-nums">0</span>
+            <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-100" title="Punten">
+                    <span class="text-2xl">🪙</span>
+                    <span id="maths-points" class="font-mono text-2xl font-bold tabular-nums">0</span>
+                </div>
+                <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-green-100" title="Sommen juist">
+                    <span class="text-2xl">✅</span>
+                    <span id="maths-solved" class="font-mono text-2xl font-bold tabular-nums">0</span>
+                </div>
             </div>
         </header>
         </div>
@@ -479,6 +485,7 @@
             });
 
             const pointsElement = document.getElementById('maths-points');
+            const solvedElement = document.getElementById('maths-solved');
             const exerciseView = document.getElementById('maths-exercise');
             const paperView = document.getElementById('maths-paper-view');
             const tabButtons = document.querySelectorAll('[data-maths-tab]');
@@ -575,6 +582,7 @@
 
             const renderPoints = () => {
                 pointsElement.textContent = state.points;
+                solvedElement.textContent = state.solved;
 
                 shopButtons.forEach((button) => {
                     button.toggleAttribute('data-poor', blockedReason(button) !== null);
