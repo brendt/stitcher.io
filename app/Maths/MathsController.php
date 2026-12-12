@@ -16,6 +16,12 @@ final readonly class MathsController
     #[Get('/wiskunde')]
     public function __invoke(): View
     {
-        return view('maths.view.php', stickers: Sticker::all());
+        return view(
+            'maths.view.php',
+            stickers: Sticker::all(),
+            xlPool: json_encode(Sticker::xlPool(), JSON_UNESCAPED_UNICODE),
+            xlPrice: Sticker::XL_PRICE,
+            xlSlots: range(0, Sticker::XL_SHOP_SIZE - 1),
+        );
     }
 }

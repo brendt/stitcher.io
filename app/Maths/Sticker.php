@@ -6,6 +6,11 @@ namespace App\Maths;
 
 final readonly class Sticker
 {
+    // XL stickers are big and rare: only a few are for sale at once, and a new one only shows up when one is bought.
+    public const int XL_PRICE = 75;
+
+    public const int XL_SHOP_SIZE = 3;
+
     public function __construct(
         public string $emoji,
         public int $price,
@@ -31,5 +36,11 @@ final readonly class Sticker
         }
 
         return $stickers;
+    }
+
+    /** @return string[] */
+    public static function xlPool(): array
+    {
+        return ['🦕', '🐳', '🦒', '🐘', '🦋', '🐲', '🌋', '🎡', '🛸', '🏴‍☠️', '🧜', '🦩', '🐙', '🌻', '🍉', '🎂', '🚒', '⛵', '🦚', '🪐'];
     }
 }

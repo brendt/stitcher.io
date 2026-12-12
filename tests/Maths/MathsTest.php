@@ -42,6 +42,8 @@ final class MathsTest
             ->assertSee('data-maths-table="10"')
             ->assertSee('data-maths-sticker="🦄"')
             ->assertSee('data-price="40"')
+            ->assertSee('data-maths-xl-slot="2"')
+            ->assertSee('maths-xl-tag')
             ->assertSee('id="maths-paper"')
             ->assertSee("localStorage.getItem(STORAGE) ?? '{}'");
     }

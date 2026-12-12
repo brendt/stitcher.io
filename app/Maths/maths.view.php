@@ -49,6 +49,33 @@
             scrollbar-width: thin;
         }
 
+        /* XL stickers stand out in the shop with a golden card and an "XL" tag. */
+        .maths-xl {
+            background: linear-gradient(160deg, #fffbeb, #fde68a);
+            box-shadow: 0 0 0 2px #f59e0b inset, 0 2px 6px rgb(245 158 11 / 0.35);
+        }
+
+        .maths-xl-tag {
+            position: absolute;
+            top: -0.25rem;
+            right: -0.25rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 9999px;
+            border: 2px solid #fff;
+            background: linear-gradient(135deg, #f59e0b, #fe2977);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            transform: rotate(8deg);
+            box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
+        }
+
+        [data-poor] .maths-xl-tag { filter: grayscale(1); }
+
+        /* On the paper, XL stickers are about twice the size of normal ones. */
+        .maths-sticker-xl { font-size: clamp(7rem, 16vw, 11rem); }
+
         .maths-paper {
             background-color: #fff;
             background-image: radial-gradient(rgb(0 0 0 / 0.08) 1.5px, transparent 1.5px);
@@ -149,6 +176,20 @@
         {{-- Sticker paper: stickers to buy on the left, the paper on the right. Tap a sticker to pick it, then tap the paper to stick it. Stuck stickers can be dragged around. --}}
         <main id="maths-paper-view" class="hidden flex-1 min-h-0 gap-4 p-4" style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
             <aside class="maths-sticker-list w-36 shrink-0 overflow-y-auto flex flex-col gap-3">
+                {{-- XL slots are filled by the script from the pool, as the shop's XL stickers are kept per device. --}}
+                <button
+                    :foreach="$xlSlots as $slot"
+                    type="button"
+                    data-maths-sticker=""
+                    :data-maths-xl-slot="(string) $slot"
+                    :data-xl-pool="$xlPool"
+                    :data-price="$xlPrice"
+                    class="maths-xl relative flex flex-col items-center gap-1 px-4 py-3 rounded-2xl cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:cursor-not-allowed"
+                >
+                    <span class="maths-xl-tag">XL</span>
+                    <span class="sticker text-6xl"></span>
+                    <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $xlPrice }}</span>
+                </button>
                 <button
                     :foreach="$stickers as $sticker"
                     type="button"
@@ -171,7 +212,7 @@
     <script>
         (() => {
             const STORAGE = 'maths.state';
-            const DEFAULT_STATE = { points: 0, tables: [2, 3, 4, 5, 10], stickers: [], view: 'exercise', solved: 0 };
+            const DEFAULT_STATE = { points: 0, tables: [2, 3, 4, 5, 10], stickers: [], view: 'exercise', solved: 0, xlShop: [] };
 
             let state;
 
@@ -197,6 +238,30 @@
             const paperHint = document.getElementById('maths-paper-hint');
 
             const random = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+
+            // XL shop: a few rare stickers at a time, replaced one by one as they're bought.
+
+            const xlButtons = [...document.querySelectorAll('[data-maths-xl-slot]')];
+            const xlPool = JSON.parse(xlButtons[0].dataset.xlPool);
+
+            const drawXl = (exclude) => {
+                const options = xlPool.filter((emoji) => !exclude.includes(emoji));
+
+                return options[random(0, options.length - 1)];
+            };
+
+            const renderXlShop = () => {
+                xlButtons.forEach((button, slot) => {
+                    if (!xlPool.includes(state.xlShop[slot])) {
+                        state.xlShop[slot] = drawXl(state.xlShop);
+                    }
+
+                    button.dataset.mathsSticker = state.xlShop[slot];
+                    button.querySelector('.sticker').textContent = state.xlShop[slot];
+                });
+
+                save();
+            };
 
             // Points
 
@@ -483,7 +548,9 @@
 
             const renderSticker = (sticker, index) => {
                 const element = document.createElement('span');
-                element.className = 'sticker absolute text-6xl sm:text-7xl cursor-grab';
+                element.className = sticker.xl
+                    ? 'sticker maths-sticker-xl absolute cursor-grab'
+                    : 'sticker absolute text-6xl sm:text-7xl cursor-grab';
                 element.textContent = sticker.emoji;
                 element.dataset.index = index;
                 element.style.left = `${sticker.x}%`;
@@ -534,6 +601,14 @@
                         rotation: random(-15, 15),
                     };
 
+                    // A bought XL sticker makes room in the shop for a new one, never the same one again right away.
+                    if (selected.dataset.mathsXlSlot !== undefined) {
+                        const slot = Number(selected.dataset.mathsXlSlot);
+                        sticker.xl = true;
+                        state.xlShop[slot] = drawXl(state.xlShop);
+                        renderXlShop();
+                    }
+
                     state.points -= price;
                     state.stickers.push(sticker);
                     save();
@@ -582,6 +657,7 @@
 
             // Start
 
+            renderXlShop();
             renderPoints();
             renderTables();
             renderPaper();
