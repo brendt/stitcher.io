@@ -123,6 +123,33 @@
         [data-poor] .maths-glitter::before,
         [data-poor] .maths-glitter::after { display: none; }
 
+        /* The easter egg gift: a wobbling sticker somewhere on screen. */
+        .maths-gift {
+            position: fixed;
+            z-index: 50;
+            font-size: 4.5rem;
+            cursor: pointer;
+            background: none;
+            border: 0;
+            padding: 0;
+            animation: maths-wobble 1.2s ease-in-out infinite;
+        }
+
+        @keyframes maths-wobble {
+            0%, 100% { rotate: -8deg; }
+            50% { rotate: 8deg; }
+        }
+
+        .maths-gift-reward {
+            position: fixed;
+            z-index: 60;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--color-primary);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
         .maths-paper {
             background-color: #fff;
             background-image: radial-gradient(rgb(0 0 0 / 0.08) 1.5px, transparent 1.5px);
@@ -586,12 +613,76 @@
                 }, 1500);
             };
 
+            // Easter egg: now and then a sum right on the first try drops a gift somewhere on screen, worth 5 extra points.
+
+            const GIFT_CHANCE = 0.04;
+            const GIFT_POINTS = 5;
+
+            let gift = null;
+
+            const spawnGift = () => {
+                if (gift) return;
+
+                gift = document.createElement('button');
+                gift.type = 'button';
+                gift.className = 'maths-gift sticker';
+                gift.textContent = '🎁';
+                gift.setAttribute('aria-label', 'Cadeautje');
+                gift.style.left = `${random(8, 85)}vw`;
+                gift.style.top = `${random(15, 80)}vh`;
+                document.body.append(gift);
+
+                gift.animate([
+                    { transform: 'scale(0)' },
+                    { transform: 'scale(1.3)', offset: 0.6 },
+                    { transform: 'scale(1)' },
+                ], { duration: 500, easing: 'ease-out' });
+
+                gift.addEventListener('click', openGift, { once: true });
+            };
+
+            const openGift = () => {
+                const rect = gift.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+
+                state.points += GIFT_POINTS;
+                save();
+                renderPoints();
+
+                confetti(x, y, { count: 25, distance: 160, size: 2, duration: 1200 });
+
+                const reward = document.createElement('span');
+                reward.className = 'maths-gift-reward';
+                reward.textContent = `+${GIFT_POINTS} 🪙`;
+                reward.style.left = `${x}px`;
+                reward.style.top = `${y}px`;
+                document.body.append(reward);
+
+                reward.animate([
+                    { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 1 },
+                    { transform: 'translate(-50%, -150%) scale(1.3)', opacity: 1, offset: 0.4 },
+                    { transform: 'translate(-50%, -250%) scale(1)', opacity: 0 },
+                ], { duration: 1200, easing: 'ease-out' }).finished.then(() => reward.remove());
+
+                const opened = gift;
+                gift = null;
+
+                opened.animate([
+                    { transform: 'scale(1)', opacity: 1 },
+                    { transform: 'scale(1.6)', opacity: 0 },
+                ], { duration: 250, easing: 'ease-in' }).finished.then(() => opened.remove());
+            };
+
             const check = () => {
                 if (answer === '') return;
 
                 if (Number(answer) === question.result) {
                     solving = true;
                     const reward = firstTry ? 2 : 1;
+
+                    if (firstTry && Math.random() < GIFT_CHANCE) spawnGift();
+
                     state.points += reward;
                     state.solved += 1;
                     save();
