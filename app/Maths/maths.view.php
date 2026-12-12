@@ -176,7 +176,7 @@
         {{-- Sticker paper: stickers to buy on the left, the paper on the right. Tap a sticker to pick it, then tap the paper to stick it. Stuck stickers can be dragged around. --}}
         <main id="maths-paper-view" class="hidden flex-1 min-h-0 gap-4 p-4" style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
             <aside class="maths-sticker-list w-36 shrink-0 overflow-y-auto flex flex-col gap-3">
-                {{-- XL slots are filled by the script from the pool, as the shop's XL stickers are kept per device. --}}
+                {{-- XL slots are filled by the script from the pool and moved to a random spot in the column, as the shop's XL stickers are kept per device. --}}
                 <button
                     :foreach="$xlSlots as $slot"
                     type="button"
@@ -212,7 +212,7 @@
     <script>
         (() => {
             const STORAGE = 'maths.state';
-            const DEFAULT_STATE = { points: 0, tables: [2, 3, 4, 5, 10], stickers: [], view: 'exercise', solved: 0, xlShop: [] };
+            const DEFAULT_STATE = { points: 0, tables: [2, 3, 4, 5, 10], stickers: [], view: 'exercise', solved: 0, xlShop: [], xlSpots: [] };
 
             let state;
 
@@ -250,14 +250,28 @@
                 return options[random(0, options.length - 1)];
             };
 
+            // Each XL sticker sits at a random spot between the normal stickers, so they're something to find.
+            const normalButtons = [...document.querySelectorAll('[data-maths-sticker]:not([data-maths-xl-slot])')];
+
+            const drawSpot = (exclude) => {
+                const options = normalButtons.map((_, index) => index).filter((index) => !exclude.includes(index));
+
+                return options[random(0, options.length - 1)];
+            };
+
             const renderXlShop = () => {
                 xlButtons.forEach((button, slot) => {
                     if (!xlPool.includes(state.xlShop[slot])) {
                         state.xlShop[slot] = drawXl(state.xlShop);
                     }
 
+                    if (normalButtons[state.xlSpots[slot]] === undefined) {
+                        state.xlSpots[slot] = drawSpot(state.xlSpots);
+                    }
+
                     button.dataset.mathsSticker = state.xlShop[slot];
                     button.querySelector('.sticker').textContent = state.xlShop[slot];
+                    normalButtons[state.xlSpots[slot]].before(button);
                 });
 
                 save();
@@ -606,6 +620,7 @@
                         const slot = Number(selected.dataset.mathsXlSlot);
                         sticker.xl = true;
                         state.xlShop[slot] = drawXl(state.xlShop);
+                        state.xlSpots[slot] = drawSpot(state.xlSpots);
                         renderXlShop();
                     }
 
