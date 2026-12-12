@@ -63,8 +63,12 @@
                     :foreach="range(2, 10) as $table"
                     type="button"
                     :data-maths-table="$table"
-                    class="w-11 h-11 rounded-xl font-bold text-xl cursor-pointer transition-colors text-gray-400 not-data-active:hover:bg-gray-100 data-active:bg-primary data-active:text-white"
-                >{{ $table }}</button>
+                    aria-pressed="false"
+                    class="group/table relative w-11 h-11 rounded-xl font-bold text-xl cursor-pointer transition border-2 border-dashed border-gray-300 text-gray-300 line-through decoration-2 hover:border-gray-400 hover:text-gray-400 data-active:border-solid data-active:border-primary data-active:bg-primary data-active:text-white data-active:no-underline data-active:shadow-md data-active:-translate-y-0.5"
+                >
+                    {{ $table }}
+                    <span class="hidden group-data-active/table:flex absolute -top-1.5 -right-1.5 w-5 h-5 items-center justify-center rounded-full bg-green-500 border-2 border-white text-white text-[10px] no-underline">✓</span>
+                </button>
             </div>
             <div class="flex items-center gap-2 bg-white rounded-2xl px-4 py-2 shadow-sm">
                 <span class="text-2xl">🪙</span>
@@ -179,7 +183,9 @@
 
             const renderTables = () => {
                 tableButtons.forEach((button) => {
-                    button.toggleAttribute('data-active', state.tables.includes(Number(button.dataset.mathsTable)));
+                    const active = state.tables.includes(Number(button.dataset.mathsTable));
+                    button.toggleAttribute('data-active', active);
+                    button.setAttribute('aria-pressed', active);
                 });
             };
 
