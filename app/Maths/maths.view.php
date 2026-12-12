@@ -1298,6 +1298,24 @@
                 history.replaceState(null, '', url);
                 spawnGift(kind);
             }
+
+            // For testing: open the page with ?slapen, or call sleepPets() in the console, to put every pet to sleep.
+            const sleepPets = () => {
+                state.pets.forEach((pet) => {
+                    pet.steps = 0;
+                });
+
+                save();
+                renderPets();
+            };
+
+            window.sleepPets = sleepPets;
+
+            if (url.searchParams.has('slapen')) {
+                url.searchParams.delete('slapen');
+                history.replaceState(null, '', url);
+                sleepPets();
+            }
         })();
     </script>
 </body>
