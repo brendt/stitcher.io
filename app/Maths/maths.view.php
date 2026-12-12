@@ -370,6 +370,8 @@
         <main id="maths-paper-view" class="hidden flex-1 min-h-0 gap-4 p-4">
             <aside class="maths-sticker-list w-36 shrink-0 overflow-y-auto flex flex-col gap-3">
                 {{-- Every slot's emoji is drawn by the script from its pool; the sticker slots are shown in a saved random order. --}}
+                <p class="text-center text-xs font-black uppercase tracking-wider text-gray-400">Stickers</p>
+
                 <div id="maths-shop-stickers" class="flex flex-col gap-3">
                     <button
                         :foreach="$stickerItems as $item"
