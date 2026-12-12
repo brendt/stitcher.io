@@ -140,6 +140,27 @@
             50% { rotate: 8deg; }
         }
 
+        /* Wobbles like a normal gift, and shimmers like a glitter sticker. */
+        .maths-gift-mega {
+            font-size: 7rem;
+            animation: maths-wobble 1.2s ease-in-out infinite, maths-glitter 3s linear infinite;
+        }
+
+        .maths-gift-tag {
+            position: absolute;
+            top: 0;
+            right: -0.5rem;
+            padding: 0.1rem 0.5rem;
+            border-radius: 9999px;
+            border: 2px solid #fff;
+            background: var(--color-primary);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            rotate: 12deg;
+        }
+
         .maths-gift-reward {
             position: fixed;
             z-index: 60;
@@ -622,19 +643,42 @@
 
             // Easter egg: now and then a sum right on the first try drops a gift somewhere on screen, worth 5 extra points.
 
-            const GIFT_CHANCE = 0.04;
-            const GIFT_POINTS = 5;
+            // A rarer mega gift is bigger, sparkles, and is worth more. Chances are per sum right on the first try.
+            const GIFTS = {
+                normal: { chance: 0.04, points: 5, label: 'Cadeautje' },
+                mega: { chance: 0.02, points: 10, label: 'Megacadeau' },
+            };
 
             let gift = null;
 
-            const spawnGift = () => {
-                if (gift) return;
+            // One roll decides between a mega gift, a normal gift, or nothing, so each keeps its own chance.
+            const rollGift = () => {
+                const roll = Math.random();
+
+                if (roll < GIFTS.mega.chance) return 'mega';
+                if (roll < GIFTS.mega.chance + GIFTS.normal.chance) return 'normal';
+
+                return null;
+            };
+
+            const spawnGift = (kind = 'normal') => {
+                if (gift || !GIFTS[kind]) return;
 
                 gift = document.createElement('button');
                 gift.type = 'button';
-                gift.className = 'maths-gift sticker';
+                gift.className = kind === 'mega' ? 'maths-gift maths-gift-mega sticker maths-glitter' : 'maths-gift sticker';
                 gift.textContent = '🎁';
-                gift.setAttribute('aria-label', 'Cadeautje');
+                gift.dataset.points = GIFTS[kind].points;
+                gift.dataset.kind = kind;
+                gift.setAttribute('aria-label', GIFTS[kind].label);
+
+                if (kind === 'mega') {
+                    const tag = document.createElement('span');
+                    tag.className = 'maths-gift-tag';
+                    tag.textContent = 'MEGA';
+                    gift.append(tag);
+                }
+
                 gift.style.left = `${random(8, 85)}vw`;
                 gift.style.top = `${random(15, 80)}vh`;
                 document.body.append(gift);
@@ -653,15 +697,21 @@
                 const x = rect.left + rect.width / 2;
                 const y = rect.top + rect.height / 2;
 
-                state.points += GIFT_POINTS;
+                const points = Number(gift.dataset.points);
+                const mega = gift.dataset.kind === 'mega';
+
+                state.points += points;
                 save();
                 renderPoints();
 
-                confetti(x, y, { count: 25, distance: 160, size: 2, duration: 1200 });
+                confetti(x, y, mega
+                    ? { count: 60, distance: 280, size: 2.5, duration: 1600 }
+                    : { count: 25, distance: 160, size: 2, duration: 1200 });
 
                 const reward = document.createElement('span');
                 reward.className = 'maths-gift-reward';
-                reward.textContent = `+${GIFT_POINTS} 🪙`;
+                reward.textContent = `+${points} 🪙`;
+                if (mega) reward.style.fontSize = '3.5rem';
                 reward.style.left = `${x}px`;
                 reward.style.top = `${y}px`;
                 document.body.append(reward);
@@ -688,7 +738,10 @@
                     solving = true;
                     const reward = firstTry ? 2 : 1;
 
-                    if (firstTry && Math.random() < GIFT_CHANCE) spawnGift();
+                    if (firstTry) {
+                        const kind = rollGift();
+                        if (kind) spawnGift(kind);
+                    }
 
                     state.points += reward;
                     state.solved += 1;
@@ -898,15 +951,17 @@
             nextQuestion();
             showView(state.view);
 
-            // For testing: open the page with ?cadeau, or call spawnGift() in the console, to get a gift right away.
+            // For testing: open the page with ?cadeau or ?megacadeau, or call spawnGift() or spawnGift('mega') in the console.
             window.spawnGift = spawnGift;
 
             const url = new URL(location.href);
 
-            if (url.searchParams.has('cadeau')) {
-                url.searchParams.delete('cadeau');
+            for (const [param, kind] of [['cadeau', 'normal'], ['megacadeau', 'mega']]) {
+                if (!url.searchParams.has(param)) continue;
+
+                url.searchParams.delete(param);
                 history.replaceState(null, '', url);
-                spawnGift();
+                spawnGift(kind);
             }
         })();
     </script>
