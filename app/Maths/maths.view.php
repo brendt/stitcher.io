@@ -40,6 +40,45 @@
             background-image: radial-gradient(rgb(0 0 0 / 0.08) 1.5px, transparent 1.5px);
             background-size: 24px 24px;
         }
+
+        /* Celebrations use plain CSS, so they don't depend on newly compiled Tailwind classes. */
+        .maths-confetti {
+            position: fixed;
+            z-index: 60;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .maths-banner {
+            position: absolute;
+            left: 50%;
+            bottom: 100%;
+            margin-bottom: 1.5rem;
+            white-space: nowrap;
+            font-family: var(--font-sans);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            pointer-events: none;
+        }
+
+        .maths-party {
+            position: fixed;
+            inset: 0;
+            z-index: 55;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background: radial-gradient(circle, rgb(255 251 235 / 0.97), rgb(254 41 119 / 0.9));
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .maths-party-trophy { font-size: 10rem; line-height: 1; }
+        .maths-party-title { font-size: 3.5rem; font-weight: 900; color: #fff; text-shadow: 0 4px 0 rgb(0 0 0 / 0.2); }
+        .maths-party-hint { font-size: 1.25rem; font-weight: 700; color: rgb(255 255 255 / 0.85); opacity: 0; transition: opacity 0.3s; }
     </style>
 </head>
 <body class="h-full antialiased text-gray-900 select-none touch-manipulation">
@@ -118,7 +157,7 @@
     <script>
         (() => {
             const STORAGE = 'maths.state';
-            const DEFAULT_STATE = { points: 0, tables: [2, 3, 4, 5, 10], stickers: [], view: 'exercise' };
+            const DEFAULT_STATE = { points: 0, tables: [2, 3, 4, 5, 10], stickers: [], view: 'exercise', solved: 0 };
 
             let state;
 
@@ -237,12 +276,119 @@
                 renderAnswer();
             };
 
+            // Celebrations
+
+            const CONFETTI = ['🎉', '⭐', '✨', '🎊', '🌟', '🪙', '💥', '🥳'];
+
+            const confetti = (x, y, { count, distance, size, duration }) => {
+                for (let i = 0; i < count; i++) {
+                    const piece = document.createElement('span');
+                    piece.className = 'maths-confetti';
+                    piece.textContent = CONFETTI[random(0, CONFETTI.length - 1)];
+                    piece.style.left = `${x}px`;
+                    piece.style.top = `${y}px`;
+                    piece.style.fontSize = `${size * (0.6 + Math.random() * 0.8)}rem`;
+                    document.body.append(piece);
+
+                    // Fly outwards, then fall down while spinning and fading.
+                    const angle = Math.random() * Math.PI * 2;
+                    const reach = distance * (0.4 + Math.random() * 0.6);
+                    const dx = Math.cos(angle) * reach;
+                    const dy = Math.sin(angle) * reach - distance * 0.3;
+                    const spin = random(-540, 540);
+
+                    piece.animate([
+                        { transform: 'translate(-50%, -50%) scale(0.3) rotate(0deg)', opacity: 1 },
+                        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.35 },
+                        { transform: `translate(calc(-50% + ${dx * 1.2}px), calc(-50% + ${dy + distance * 0.9}px)) scale(0.8) rotate(${spin}deg)`, opacity: 0 },
+                    ], {
+                        duration: duration * (0.7 + Math.random() * 0.6),
+                        easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)',
+                    }).finished.then(() => piece.remove());
+                }
+            };
+
+            // Every 10th correct answer: a burst of confetti from the sum, with a banner.
+            const celebrate = (count) => {
+                const rect = sumElement.getBoundingClientRect();
+                confetti(rect.left + rect.width / 2, rect.top + rect.height / 2, { count: 45, distance: 260, size: 2.5, duration: 1600 });
+
+                const banner = document.createElement('span');
+                banner.className = 'maths-banner';
+                banner.textContent = `🎉 Al ${count} sommen juist! 🎉`;
+                sumElement.append(banner);
+
+                banner.animate([
+                    { transform: 'translateX(-50%) scale(0) rotate(-10deg)', opacity: 0 },
+                    { transform: 'translateX(-50%) scale(1.25) rotate(4deg)', opacity: 1, offset: 0.2 },
+                    { transform: 'translateX(-50%) scale(1) rotate(0deg)', opacity: 1, offset: 0.35 },
+                    { transform: 'translateX(-50%) scale(1) rotate(0deg)', opacity: 1, offset: 0.85 },
+                    { transform: 'translateX(-50%) scale(0.8) translateY(-20px)', opacity: 0 },
+                ], { duration: 2200, easing: 'ease-out' }).finished.then(() => banner.remove());
+            };
+
+            // Every 100th correct answer: a full-screen party that stays until it's tapped.
+            let closeParty = null;
+
+            const party = (count) => {
+                const overlay = document.createElement('div');
+                overlay.className = 'maths-party';
+                // Built with DOM calls: HTML tags inside this script would confuse the view parser.
+                for (const [className, text] of [
+                    ['maths-party-trophy', '🏆'],
+                    ['maths-party-title', `${count} sommen juist!`],
+                    ['maths-party-hint', 'Tik om verder te gaan'],
+                ]) {
+                    const line = document.createElement('div');
+                    line.className = className;
+                    line.textContent = text;
+                    overlay.append(line);
+                }
+
+                document.body.append(overlay);
+
+                overlay.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+                overlay.querySelector('.maths-party-trophy').animate([
+                    { transform: 'scale(0) rotate(-30deg)' },
+                    { transform: 'scale(1.3) rotate(10deg)', offset: 0.6 },
+                    { transform: 'scale(1) rotate(0deg)' },
+                ], { duration: 800, easing: 'ease-out' });
+                overlay.querySelector('.maths-party-trophy').animate([
+                    { transform: 'translateY(0)' },
+                    { transform: 'translateY(-16px)' },
+                    { transform: 'translateY(0)' },
+                ], { duration: 1200, delay: 800, iterations: Infinity, easing: 'ease-in-out' });
+
+                // Bursts from all over the screen for a few seconds.
+                let bursts = 0;
+                const fireworks = setInterval(() => {
+                    confetti(random(10, 90) / 100 * innerWidth, random(15, 70) / 100 * innerHeight, { count: 30, distance: 220, size: 2.5, duration: 1800 });
+
+                    if (++bursts >= 10) clearInterval(fireworks);
+                }, 350);
+
+                // Only allow closing after a moment, so a fast key press doesn't skip the party.
+                setTimeout(() => {
+                    overlay.querySelector('.maths-party-hint').style.opacity = 1;
+
+                    closeParty = () => {
+                        closeParty = null;
+                        clearInterval(fireworks);
+                        overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).finished.then(() => overlay.remove());
+                        nextQuestion();
+                    };
+
+                    overlay.addEventListener('click', () => closeParty?.());
+                }, 1500);
+            };
+
             const check = () => {
                 if (answer === '') return;
 
                 if (Number(answer) === question.result) {
                     solving = true;
                     state.points += 1;
+                    state.solved += 1;
                     save();
                     renderPoints();
 
@@ -251,7 +397,14 @@
                     void rewardElement.offsetWidth;
                     rewardElement.classList.add('maths-float');
 
-                    setTimeout(nextQuestion, 900);
+                    if (state.solved % 100 === 0) {
+                        setTimeout(() => party(state.solved), 600);
+                    } else if (state.solved % 10 === 0) {
+                        celebrate(state.solved);
+                        setTimeout(nextQuestion, 2200);
+                    } else {
+                        setTimeout(nextQuestion, 900);
+                    }
 
                     return;
                 }
@@ -283,6 +436,12 @@
             });
 
             document.addEventListener('keydown', (event) => {
+                if (closeParty && (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape')) {
+                    event.preventDefault();
+                    closeParty();
+                    return;
+                }
+
                 if (state.view !== 'exercise' || event.metaKey || event.ctrlKey || event.altKey) return;
 
                 if (/^\d$/.test(event.key)) press(event.key);
