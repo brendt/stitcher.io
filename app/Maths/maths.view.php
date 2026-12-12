@@ -203,21 +203,26 @@
             filter: drop-shadow(0 0 10px rgb(59 130 246 / 0.8)) var(--sticker-outline);
         }
 
+        /* Energy in steps: one blue block per step, empty blocks stay light. */
         .maths-pet-energy {
-            width: 4rem;
-            height: 0.5rem;
+            display: flex;
+            gap: 3px;
+            padding: 2px;
             border-radius: 9999px;
-            background: #dbeafe;
-            overflow: hidden;
-            box-shadow: 0 0 0 2px #fff;
+            background: #fff;
+            box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
         }
 
-        .maths-pet-energy > div {
-            height: 100%;
-            border-radius: 9999px;
-            background: #3b82f6;
-            transition: width 0.6s ease-out;
+        .maths-pet-energy > span {
+            width: 0.9rem;
+            height: 0.5rem;
+            background: #dbeafe;
+            transition: background-color 0.3s;
         }
+
+        .maths-pet-energy > span:first-child { border-radius: 9999px 2px 2px 9999px; }
+        .maths-pet-energy > span:last-child { border-radius: 2px 9999px 9999px 2px; }
+        .maths-pet-energy > span[data-on] { background: #3b82f6; }
 
         /* A pet without energy falls asleep: tipped over, faded, with Z's floating up. */
         .maths-pet[data-sleeping] .sticker {
@@ -493,12 +498,13 @@
 
             const STICKER_KINDS = ['sticker', 'xl', 'glitter'];
 
-            // Pets. A full pet lasts 200 correct answers and earns about 40 points in that time; a treat (5 points) buys 50 more answers.
+            // Pets. Energy goes in steps: a full pet lasts 120 correct answers and finds about 24 points in that time;
+            // a treat (5 points) gives 2 steps, so 60 more answers and about 12 points.
             const PET = {
                 max: 5,
-                energy: 100, // a new pet starts full
-                drain: 5, // energy lost every 10 correct answers
-                treat: 25, // energy a treat gives back
+                steps: 4, // energy steps of a full pet; a new pet starts full
+                tiredEvery: 30, // correct answers per lost step
+                treat: 2, // steps a treat gives back
                 chance: 0.2, // chance per correct answer that a pet with energy finds 1 point
             };
             const pools = Object.fromEntries(shopButtons.map((button) => [button.dataset.shopItem, JSON.parse(button.dataset.pool)]));
@@ -1123,16 +1129,16 @@
                     element.type = 'button';
                     element.className = 'maths-pet';
                     element.dataset.index = index;
-                    element.toggleAttribute('data-sleeping', pet.energy <= 0);
-                    element.toggleAttribute('data-full', pet.energy >= PET.energy);
-                    element.setAttribute('aria-label', pet.energy <= 0 ? 'Slapend huisdier' : `Huisdier, energie ${pet.energy}`);
+                    element.toggleAttribute('data-sleeping', pet.steps <= 0);
+                    element.toggleAttribute('data-full', pet.steps >= PET.steps);
+                    element.setAttribute('aria-label', pet.steps <= 0 ? 'Slapend huisdier' : `Huisdier, energie ${pet.steps} van ${PET.steps}`);
 
                     const emoji = document.createElement('span');
                     emoji.className = 'sticker';
                     emoji.textContent = pet.emoji;
                     element.append(emoji);
 
-                    if (pet.energy <= 0) {
+                    if (pet.steps <= 0) {
                         for (let i = 0; i < 2; i++) {
                             const zzz = document.createElement('span');
                             zzz.className = 'maths-pet-zzz';
@@ -1143,9 +1149,12 @@
 
                     const bar = document.createElement('div');
                     bar.className = 'maths-pet-energy';
-                    const fill = document.createElement('div');
-                    fill.style.width = `${Math.max(0, pet.energy) / PET.energy * 100}%`;
-                    bar.append(fill);
+                    for (let step = 0; step < PET.steps; step++) {
+                        const block = document.createElement('span');
+                        block.toggleAttribute('data-on', step < pet.steps);
+                        bar.append(block);
+                    }
+
                     element.append(bar);
 
                     petsBar.append(element);
@@ -1166,7 +1175,7 @@
                 if (event.target.closest('.maths-pet-home')) {
                     if (!selected || blockedReason(selected)) return;
 
-                    state.pets.push({ emoji: buy(), energy: PET.energy });
+                    state.pets.push({ emoji: buy(), steps: PET.steps });
                     save();
                     renderPets();
                     hop(state.pets.length - 1);
@@ -1185,13 +1194,13 @@
                 if (selected?.dataset.kind === 'food') {
                     if (blockedReason(selected)) return;
 
-                    if (pet.energy >= PET.energy) {
+                    if (pet.steps >= PET.steps) {
                         paperHint.textContent = 'Die heeft geen honger!';
                         return;
                     }
 
                     const treat = buy();
-                    pet.energy = Math.min(PET.energy, pet.energy + PET.treat);
+                    pet.steps = Math.min(PET.steps, pet.steps + PET.treat);
                     save();
                     renderPets();
 
@@ -1203,18 +1212,18 @@
                 }
 
                 // Just a pat: awake pets hop, sleeping ones keep snoring.
-                if (pet.energy > 0) hop(index);
+                if (pet.steps > 0) hop(index);
             });
 
-            // Called for every correct answer: pets with energy may find a point, and they get tired every 10 answers.
+            // Called for every correct answer: pets with energy may find a point, and they lose a step every so many answers.
             const rewardPets = () => {
                 const lucky = state.pets
-                    .map((pet, index) => (pet.energy > 0 && Math.random() < PET.chance ? index : null))
+                    .map((pet, index) => (pet.steps > 0 && Math.random() < PET.chance ? index : null))
                     .filter((index) => index !== null);
 
-                if (state.solved % 10 === 0) {
+                if (state.solved % PET.tiredEvery === 0) {
                     state.pets.forEach((pet) => {
-                        pet.energy = Math.max(0, pet.energy - PET.drain);
+                        pet.steps = Math.max(0, pet.steps - 1);
                     });
                 }
 
@@ -1233,6 +1242,12 @@
 
             // Shop state from before the shop had fixed slots.
             ['xlShop', 'xlSpots', 'glitterShop', 'glitterSpots'].forEach((key) => delete state[key]);
+
+            // Pets from before energy went in steps had 0 to 100 energy.
+            state.pets.forEach((pet) => {
+                if (pet.steps === undefined) pet.steps = Math.ceil(Math.max(0, pet.energy ?? 100) / (100 / PET.steps));
+                delete pet.energy;
+            });
 
             renderShop();
             renderPoints();
