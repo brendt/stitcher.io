@@ -44,8 +44,8 @@
 </head>
 <body class="h-full antialiased text-gray-900 select-none touch-manipulation">
     <div class="h-full flex flex-col">
-        {{-- The header is always visible, so switching between sums and the sticker paper is possible at any time. --}}
-        <header class="flex items-center justify-between gap-4 px-4 pt-4" style="padding-top: max(16px, env(safe-area-inset-top))">
+        {{-- One bar holds the menu, the tables to practise and the points. It is always visible, so switching between sums and the sticker paper is possible at any time. --}}
+        <header class="flex flex-wrap items-center justify-between gap-3 px-4 pt-4" style="padding-top: max(16px, env(safe-area-inset-top))">
             <nav class="flex gap-2 bg-white rounded-2xl p-1.5 shadow-sm">
                 <button
                     type="button"
@@ -58,23 +58,22 @@
                     class="px-4 py-2 rounded-xl font-bold text-lg cursor-pointer transition-colors text-gray-500 data-active:bg-gray-900 data-active:text-white"
                 >🖼️ Stickers</button>
             </nav>
+            <div class="flex flex-wrap justify-center gap-1.5 bg-white rounded-2xl p-1.5 shadow-sm">
+                <button
+                    :foreach="range(2, 10) as $table"
+                    type="button"
+                    :data-maths-table="$table"
+                    class="w-11 h-11 rounded-xl font-bold text-xl cursor-pointer transition-colors text-gray-400 not-data-active:hover:bg-gray-100 data-active:bg-primary data-active:text-white"
+                >{{ $table }}</button>
+            </div>
             <div class="flex items-center gap-2 bg-white rounded-2xl px-4 py-2 shadow-sm">
                 <span class="text-2xl">🪙</span>
                 <span id="maths-points" class="font-mono text-2xl font-bold tabular-nums">0</span>
             </div>
         </header>
 
-        {{-- Exercise view: the tables to practise along the top, one sum in the middle, answered with the keyboard. --}}
+        {{-- Exercise view: one sum in the middle, answered with the keyboard. --}}
         <main id="maths-exercise" class="flex-1 min-h-0 flex flex-col items-center gap-6 px-4 py-6 overflow-y-auto">
-            <div class="flex flex-wrap justify-center gap-2">
-                <button
-                    :foreach="range(2, 10) as $table"
-                    type="button"
-                    :data-maths-table="$table"
-                    class="w-12 h-12 rounded-xl font-bold text-xl cursor-pointer transition-colors bg-white text-gray-400 shadow-sm data-active:bg-primary data-active:text-white"
-                >{{ $table }}</button>
-            </div>
-
             <div class="flex-1 flex flex-col items-center justify-center gap-6">
                 <div id="maths-sum" class="relative flex items-center gap-4 font-mono text-6xl sm:text-7xl font-bold tabular-nums">
                     <span id="maths-question"></span>
