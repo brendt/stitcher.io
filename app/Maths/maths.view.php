@@ -506,12 +506,12 @@
             const STICKER_KINDS = ['sticker', 'xl', 'glitter'];
 
             // Pets. Energy goes in steps: a full pet lasts about 120 correct answers and finds about 24 points in that time;
-            // a treat (8 points) gives 2 steps, so 60 more answers and about 12 points.
+            // a treat (5 points) gives 1 step, so 30 more answers and about 6 points.
             const PET = {
                 max: 5,
                 steps: 4, // energy steps of a full pet; a new pet starts full
                 tiredEvery: [25, 35], // correct answers per lost step: a random number in this range, drawn per pet and per step
-                treat: 2, // steps a treat gives back
+                treat: 1, // steps a treat gives back
                 chance: 0.2, // chance per correct answer that a pet with energy finds 1 point
                 prices: [60, 100, 150, 250, 400], // price of the 1st, 2nd, … pet
             };
