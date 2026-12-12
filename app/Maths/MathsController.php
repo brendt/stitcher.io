@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Maths;
 
+use App\Support\Authentication\Admin;
 use Tempest\Router\Get;
 use Tempest\View\View;
 
 use function Tempest\View\view;
 
+#[Admin]
 final readonly class MathsController
 {
     #[Get('/maths')]
