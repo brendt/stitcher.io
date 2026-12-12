@@ -513,14 +513,14 @@
                 tiredEvery: [25, 35], // correct answers per lost step: a random number in this range, drawn per pet and per step
                 treat: 2, // steps a treat gives back
                 chance: 0.2, // chance per correct answer that a pet with energy finds 1 point
-                priceStep: 20, // a new pet costs this much more for every pet he already has
+                prices: [60, 100, 150, 250, 400], // price of the 1st, 2nd, … pet
             };
 
-            // What an item costs right now: pets get more expensive the more pets there are.
+            // What an item costs right now: every next pet is more expensive than the one before.
             const priceOf = (button) => {
-                const price = Number(button.dataset.price);
+                if (button.dataset.kind === 'pet') return PET.prices[Math.min(state.pets.length, PET.prices.length - 1)];
 
-                return button.dataset.kind === 'pet' ? price + PET.priceStep * state.pets.length : price;
+                return Number(button.dataset.price);
             };
             const pools = Object.fromEntries(shopButtons.map((button) => [button.dataset.shopItem, JSON.parse(button.dataset.pool)]));
             const buttonFor = (id) => shopButtons.find((button) => button.dataset.shopItem === id);
