@@ -183,12 +183,12 @@
                 <button
                     type="button"
                     data-maths-tab="exercise"
-                    class="px-4 py-2 rounded-xl font-bold text-lg cursor-pointer transition-colors text-gray-500 data-active:bg-gray-900 data-active:text-white"
+                    class="px-4 py-2 rounded-xl font-bold text-lg cursor-pointer transition text-gray-500 hover:text-primary data-active:bg-primary data-active:text-white data-active:shadow-md data-active:-translate-y-0.5"
                 >✏️ Sommen</button>
                 <button
                     type="button"
                     data-maths-tab="paper"
-                    class="px-4 py-2 rounded-xl font-bold text-lg cursor-pointer transition-colors text-gray-500 data-active:bg-gray-900 data-active:text-white"
+                    class="px-4 py-2 rounded-xl font-bold text-lg cursor-pointer transition text-gray-500 hover:text-primary data-active:bg-primary data-active:text-white data-active:shadow-md data-active:-translate-y-0.5"
                 >🖼️ Stickers</button>
             </nav>
             <div class="flex flex-wrap justify-center gap-1.5 py-1">
