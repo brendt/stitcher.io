@@ -199,6 +199,7 @@
 
         .maths-party-trophy { font-size: 10rem; line-height: 1; }
         .maths-party-title { font-size: 3.5rem; font-weight: 900; color: #fff; text-shadow: 0 4px 0 rgb(0 0 0 / 0.2); }
+        .maths-party-bonus { font-size: 2.25rem; font-weight: 900; color: #fff; background: rgb(0 0 0 / 0.15); padding: 0.25rem 1.25rem; border-radius: 9999px; }
         .maths-party-hint { font-size: 1.25rem; font-weight: 700; color: rgb(255 255 255 / 0.85); opacity: 0; transition: opacity 0.3s; }
     </style>
 </head>
@@ -553,13 +554,13 @@
             };
 
             // Every 10th correct answer: a burst of confetti from the sum, with a banner.
-            const celebrate = (count) => {
+            const celebrate = (count, bonus) => {
                 const rect = sumElement.getBoundingClientRect();
                 confetti(rect.left + rect.width / 2, rect.top + rect.height / 2, { count: 45, distance: 260, size: 2.5, duration: 1600 });
 
                 const banner = document.createElement('span');
                 banner.className = 'maths-banner';
-                banner.textContent = `🎉 Al ${count} sommen juist! 🎉`;
+                banner.textContent = `🎉 Al ${count} sommen juist! +${bonus} 🪙`;
                 sumElement.append(banner);
 
                 banner.animate([
@@ -574,13 +575,14 @@
             // Every 100th correct answer: a full-screen party that stays until it's tapped.
             let closeParty = null;
 
-            const party = (count) => {
+            const party = (count, bonus) => {
                 const overlay = document.createElement('div');
                 overlay.className = 'maths-party';
                 // Built with DOM calls: HTML tags inside this script would confuse the view parser.
                 for (const [className, text] of [
                     ['maths-party-trophy', '🏆'],
                     ['maths-party-title', `${count} sommen juist!`],
+                    ['maths-party-bonus', `+${bonus} 🪙 bonus`],
                     ['maths-party-hint', 'Tik om verder te gaan'],
                 ]) {
                     const line = document.createElement('div');
@@ -721,8 +723,12 @@
                         if (kind) spawnGift(kind);
                     }
 
-                    state.points += reward;
                     state.solved += 1;
+
+                    // Milestones give a bonus on top: every 100th correct answer +10, every other 10th +2.
+                    const bonus = state.solved % 100 === 0 ? 10 : state.solved % 10 === 0 ? 2 : 0;
+
+                    state.points += reward + bonus;
                     save();
                     renderPoints();
 
@@ -733,9 +739,9 @@
                     rewardElement.classList.add('maths-float');
 
                     if (state.solved % 100 === 0) {
-                        setTimeout(() => party(state.solved), 600);
+                        setTimeout(() => party(state.solved, bonus), 600);
                     } else if (state.solved % 10 === 0) {
-                        celebrate(state.solved);
+                        celebrate(state.solved, bonus);
                         setTimeout(nextQuestion, 2200);
                     } else {
                         setTimeout(nextQuestion, 900);
