@@ -64,7 +64,7 @@
             </div>
         </header>
 
-        {{-- Exercise view: the tables to practise along the top, one sum in the middle, a number pad below. --}}
+        {{-- Exercise view: the tables to practise along the top, one sum in the middle, answered with the keyboard. --}}
         <main id="maths-exercise" class="flex-1 min-h-0 flex flex-col items-center gap-6 px-4 py-6 overflow-y-auto">
             <div class="flex flex-wrap justify-center gap-2">
                 <button
@@ -84,13 +84,6 @@
                         class="min-w-[2.5ch] px-3 py-1 rounded-2xl bg-white shadow-inner text-center border-4 border-gray-200 transition-colors data-correct:border-green-400 data-correct:text-green-600"
                     >&nbsp;</span>
                     <span id="maths-reward" class="hidden absolute left-1/2 -top-8 text-4xl text-green-600 pointer-events-none">+1 🪙</span>
-                </div>
-
-                <div class="grid grid-cols-3 gap-3">
-                    <button :foreach="[7, 8, 9, 4, 5, 6, 1, 2, 3] as $digit" type="button" :data-maths-key="$digit" class="w-20 h-20 rounded-2xl bg-white shadow-sm hover:bg-gray-50 active:bg-gray-200 font-bold text-3xl cursor-pointer">{{ $digit }}</button>
-                    <button type="button" data-maths-key="back" aria-label="Erase" class="w-20 h-20 rounded-2xl bg-white shadow-sm hover:bg-gray-50 active:bg-gray-200 font-bold text-3xl cursor-pointer">⌫</button>
-                    <button type="button" data-maths-key="0" class="w-20 h-20 rounded-2xl bg-white shadow-sm hover:bg-gray-50 active:bg-gray-200 font-bold text-3xl cursor-pointer">0</button>
-                    <button type="button" data-maths-key="check" aria-label="Check" class="w-20 h-20 rounded-2xl bg-green-500 shadow-sm hover:bg-green-600 active:bg-green-700 text-white font-bold text-3xl cursor-pointer">✓</button>
                 </div>
             </div>
         </main>
@@ -280,10 +273,6 @@
                     renderTables();
                     nextQuestion();
                 });
-            });
-
-            document.querySelectorAll('[data-maths-key]').forEach((button) => {
-                button.addEventListener('click', () => press(button.dataset.mathsKey));
             });
 
             document.addEventListener('keydown', (event) => {

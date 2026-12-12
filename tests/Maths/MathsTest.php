@@ -20,7 +20,6 @@ final class MathsTest
             ->assertSee('data-maths-tab="paper"')
             ->assertSee('data-maths-table="2"')
             ->assertSee('data-maths-table="10"')
-            ->assertSee('data-maths-key="check"')
             ->assertSee('data-maths-sticker="🦄"')
             ->assertSee('data-price="40"')
             ->assertSee('id="maths-paper"')
