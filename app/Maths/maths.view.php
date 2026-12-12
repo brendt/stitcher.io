@@ -913,6 +913,16 @@
                 renderAnswer();
             };
 
+            // Once played, the reward and shake animations are cleared: hiding the view and showing it again would replay them otherwise.
+            rewardElement.addEventListener('animationend', () => {
+                rewardElement.classList.remove('maths-float');
+                rewardElement.classList.add('hidden');
+            });
+
+            sumElement.addEventListener('animationend', (event) => {
+                if (event.target === sumElement) sumElement.classList.remove('maths-shake');
+            });
+
             tableButtons.forEach((button) => {
                 button.addEventListener('click', () => {
                     const table = Number(button.dataset.mathsTable);
