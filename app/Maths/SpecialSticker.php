@@ -32,7 +32,7 @@ final readonly class SpecialSticker
                 kind: 'xl',
                 tag: 'XL',
                 price: 75,
-                slots: 3,
+                slots: 1,
                 pool: ['🦕', '🐳', '🦒', '🐘', '🦋', '🐲', '🌋', '🎡', '🛸', '🏴‍☠️', '🧜', '🦩', '🐙', '🌻', '🍉', '🎂', '🚒', '⛵', '🦚', '🪐'],
             ),
             // Sparkly stickers with shifting colours

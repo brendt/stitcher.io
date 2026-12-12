@@ -45,7 +45,7 @@ final class MathsTest
             ->assertSee('data-maths-table="10"')
             ->assertSee('data-maths-sticker="🦄"')
             ->assertSee('data-price="40"')
-            ->assertSee('data-maths-special="xl" data-maths-slot="2"')
+            ->assertSee('data-maths-special="xl" data-maths-slot="0"')
             ->assertSee('data-maths-special="glitter" data-maths-slot="0"')
             ->assertSee('data-price="150"')
             ->assertSee('id="maths-paper"')

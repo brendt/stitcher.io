@@ -393,6 +393,13 @@
             const drawSpot = () => draw(normalButtons.map((_, index) => index), takenSpots());
 
             const renderSpecialShop = () => {
+                // Forget slots that no longer exist, e.g. when a kind is sold fewer at a time than before.
+                Object.keys(pools).forEach((kind) => {
+                    const slots = specialButtons.filter((button) => button.dataset.mathsSpecial === kind).length;
+                    shopOf(kind).length = Math.min(shopOf(kind).length, slots);
+                    spotsOf(kind).length = Math.min(spotsOf(kind).length, slots);
+                });
+
                 specialButtons.forEach((button) => {
                     const kind = button.dataset.mathsSpecial;
                     const slot = Number(button.dataset.mathsSlot);
