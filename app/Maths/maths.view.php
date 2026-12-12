@@ -67,26 +67,26 @@
 
         [data-poor] .maths-special-tag { filter: grayscale(1); }
 
-        .maths-special-xl {
+        .maths-shop-xl {
             background: linear-gradient(160deg, #fffbeb, #fde68a);
             box-shadow: 0 0 0 2px #f59e0b inset, 0 2px 6px rgb(245 158 11 / 0.35);
         }
 
-        .maths-special-xl .maths-special-tag { background: linear-gradient(135deg, #f59e0b, #fe2977); }
-        .maths-special-xl .sticker { font-size: 3.75rem; }
+        .maths-shop-xl .maths-special-tag { background: linear-gradient(135deg, #f59e0b, #fe2977); }
+        .maths-shop-xl .sticker { font-size: 3.75rem; }
 
         /* On the paper, XL stickers are about twice the size of normal ones. */
         .maths-sticker-xl { font-size: clamp(7rem, 16vw, 11rem); }
 
         /* Glitter: a holographic card in the shop, and stickers whose colours shift while sparkles twinkle around them. */
-        .maths-special-glitter {
+        .maths-shop-glitter {
             background: linear-gradient(120deg, #fce7f3, #e0e7ff, #ccfbf1, #fef9c3, #fce7f3);
             background-size: 300% 300%;
             animation: maths-holo 6s linear infinite;
             box-shadow: 0 0 0 2px #c084fc inset, 0 2px 8px rgb(192 132 252 / 0.45);
         }
 
-        .maths-special-glitter .maths-special-tag { background: linear-gradient(90deg, #f472b6, #a78bfa, #38bdf8, #34d399, #facc15); }
+        .maths-shop-glitter .maths-special-tag { background: linear-gradient(90deg, #f472b6, #a78bfa, #38bdf8, #34d399, #facc15); }
 
         @keyframes maths-holo {
             from { background-position: 0% 50%; }
@@ -154,6 +154,108 @@
             color: var(--color-primary);
             pointer-events: none;
             white-space: nowrap;
+        }
+
+        /* Pets: a soft blue card in the shop, a plain one for treats. */
+        .maths-shop-pet {
+            background: linear-gradient(160deg, #eff6ff, #bfdbfe);
+            box-shadow: 0 0 0 2px #3b82f6 inset, 0 2px 6px rgb(59 130 246 / 0.3);
+        }
+
+        .maths-shop-pet .maths-special-tag { background: #3b82f6; font-size: 0.65rem; }
+
+        /* The pets bar along the bottom of the screen. */
+        .maths-pets {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 1.5rem;
+            padding: 0.75rem 1rem 0;
+        }
+
+        .maths-pets.hidden { display: none; }
+
+        .maths-pet {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0;
+            background: none;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .maths-pet .sticker {
+            font-size: 3.5rem;
+            animation: maths-bob 2.4s ease-in-out infinite;
+        }
+
+        @keyframes maths-bob {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -4px; }
+        }
+
+        /* While a treat is picked, the pets that can eat light up. */
+        [data-feeding] .maths-pet:not([data-full]) .sticker {
+            filter: drop-shadow(0 0 10px rgb(59 130 246 / 0.8)) var(--sticker-outline);
+        }
+
+        .maths-pet-energy {
+            width: 4rem;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: #dbeafe;
+            overflow: hidden;
+            box-shadow: 0 0 0 2px #fff;
+        }
+
+        .maths-pet-energy > div {
+            height: 100%;
+            border-radius: 9999px;
+            background: #3b82f6;
+            transition: width 0.6s ease-out;
+        }
+
+        /* A pet without energy falls asleep: tipped over, faded, with Z's floating up. */
+        .maths-pet[data-sleeping] .sticker {
+            animation: none;
+            rotate: -80deg;
+            translate: 0 0.4rem;
+            filter: grayscale(0.6) brightness(0.9) var(--sticker-outline);
+        }
+
+        .maths-pet-zzz {
+            position: absolute;
+            top: -0.5rem;
+            right: -0.75rem;
+            font-size: 1.5rem;
+            pointer-events: none;
+            animation: maths-zzz 2.4s ease-in-out infinite;
+        }
+
+        .maths-pet-zzz:nth-child(2) { animation-delay: 1.2s; }
+
+        @keyframes maths-zzz {
+            0% { opacity: 0; transform: translate(0, 0.5rem) scale(0.5); }
+            30% { opacity: 1; }
+            100% { opacity: 0; transform: translate(0.75rem, -1.5rem) scale(1.1); }
+        }
+
+        /* The empty spot a new pet goes to. */
+        .maths-pet-home {
+            width: 4.5rem;
+            height: 4.5rem;
+            border-radius: 1.25rem;
+            border: 3px dashed #3b82f6;
+            background: #eff6ff;
+            color: #3b82f6;
+            font-size: 2rem;
+            font-weight: 900;
+            cursor: pointer;
+            animation: maths-bob 1.2s ease-in-out infinite;
         }
 
         .maths-paper {
@@ -259,36 +361,42 @@
             </div>
         </main>
 
-        {{-- Sticker paper: stickers to buy on the left, the paper on the right. Tap a sticker to pick it, then tap the paper to stick it. Stuck stickers can be dragged around. --}}
-        <main id="maths-paper-view" class="hidden flex-1 min-h-0 gap-4 p-4" style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
+        {{-- Sticker paper: the shop on the left, the paper on the right. Tap a sticker to pick it, then tap the paper to stick it. Stuck stickers can be dragged around. --}}
+        <main id="maths-paper-view" class="hidden flex-1 min-h-0 gap-4 p-4">
             <aside class="maths-sticker-list w-36 shrink-0 overflow-y-auto flex flex-col gap-3">
-                {{-- Special slots are filled by the script from their pool and moved to a random spot in the column. --}}
-                <x-template :foreach="$specials as $special">
+                {{-- Every slot's emoji is drawn by the script from its pool; the sticker slots are shown in a saved random order. --}}
+                <div id="maths-shop-stickers" class="flex flex-col gap-3">
                     <button
-                        :foreach="$special->slotNumbers() as $slot"
+                        :foreach="$stickerItems as $item"
                         type="button"
-                        data-maths-sticker=""
-                        :data-maths-special="$special->kind"
-                        :data-maths-slot="(string) $slot"
-                        :data-pool="$special->poolJson()"
-                        :data-price="$special->price"
-                        :class="'maths-special-' . $special->kind"
-                        class="maths-special relative flex flex-col items-center gap-1 px-4 py-3 rounded-2xl cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:cursor-not-allowed"
+                        :data-shop-item="$item->id"
+                        :data-kind="$item->kind"
+                        :data-pool="$item->poolJson()"
+                        :data-price="$item->price"
+                        :class="'maths-shop-' . $item->kind"
+                        class="relative flex flex-col items-center gap-1 px-4 py-3 rounded-2xl bg-white shadow-sm cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:cursor-not-allowed"
                     >
-                        <span class="maths-special-tag">{{ $special->tag }}</span>
+                        <span :if="$item->tag !== null" class="maths-special-tag">{{ $item->tag }}</span>
                         <span class="sticker relative inline-block text-5xl"></span>
-                        <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $special->price }}</span>
+                        <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $item->price }}</span>
                     </button>
-                </x-template>
+                </div>
+
+                <p class="mt-2 text-center text-xs font-black uppercase tracking-wider text-gray-400">Huisdieren</p>
+
                 <button
-                    :foreach="$stickers as $sticker"
+                    :foreach="$petItems as $item"
                     type="button"
-                    :data-maths-sticker="$sticker->emoji"
-                    :data-price="$sticker->price"
-                    class="flex flex-col items-center gap-1 px-4 py-3 rounded-2xl bg-white shadow-sm cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:cursor-not-allowed"
+                    :data-shop-item="$item->id"
+                    :data-kind="$item->kind"
+                    :data-pool="$item->poolJson()"
+                    :data-price="$item->price"
+                    :class="'maths-shop-' . $item->kind"
+                    class="relative flex flex-col items-center gap-1 px-4 py-3 rounded-2xl bg-white shadow-sm cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:cursor-not-allowed"
                 >
-                    <span class="sticker text-5xl">{{ $sticker->emoji }}</span>
-                    <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $sticker->price }}</span>
+                    <span :if="$item->tag !== null" class="maths-special-tag">{{ $item->tag }}</span>
+                    <span class="sticker relative inline-block text-5xl"></span>
+                    <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $item->price }}</span>
                 </button>
             </aside>
 
@@ -297,12 +405,15 @@
                 <div id="maths-paper" class="maths-paper relative flex-1 rounded-3xl shadow-md overflow-hidden touch-none"></div>
             </div>
         </main>
+
+        {{-- Pets live at the bottom of the screen, in both views, so they can be seen earning points. --}}
+        <footer id="maths-pets" class="maths-pets hidden" style="padding-bottom: max(12px, env(safe-area-inset-bottom))"></footer>
     </div>
 
     <script>
         (() => {
             const STORAGE = 'maths.state';
-            const DEFAULT_STATE = { points: 0, tables: [2, 3, 4, 5, 10], stickers: [], view: 'exercise', solved: 0 };
+            const DEFAULT_STATE = { points: 0, tables: [2, 3, 4, 5, 10], stickers: [], view: 'exercise', solved: 0, pets: [] };
 
             const SAVE_URL = document.body.dataset.mathsSave;
 
@@ -369,58 +480,72 @@
             const questionElement = document.getElementById('maths-question');
             const answerElement = document.getElementById('maths-answer');
             const rewardElement = document.getElementById('maths-reward');
-            const stickerButtons = document.querySelectorAll('[data-maths-sticker]');
+            const shopButtons = [...document.querySelectorAll('[data-shop-item]')];
+            const shopStickers = document.getElementById('maths-shop-stickers');
+            const petsBar = document.getElementById('maths-pets');
             const paper = document.getElementById('maths-paper');
             const paperHint = document.getElementById('maths-paper-hint');
 
             const random = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
-            // Special stickers (XL, glitter): a few of each kind at a time, replaced one by one as they're bought.
-            // Their stickers are kept in state.<kind>Shop and their spots in the column in state.<kind>Spots.
+            // Shop: a fixed set of slots. Each shows one emoji from its pool; buying it refills just that slot with a different one.
+            // The emojis on offer are kept in state.shop (by slot id), the order of the sticker slots in state.shopOrder.
 
-            const specialButtons = [...document.querySelectorAll('[data-maths-special]')];
-            const normalButtons = [...document.querySelectorAll('[data-maths-sticker]:not([data-maths-special])')];
-            const pools = {};
+            const STICKER_KINDS = ['sticker', 'xl', 'glitter'];
 
-            specialButtons.forEach((button) => {
-                pools[button.dataset.mathsSpecial] ??= JSON.parse(button.dataset.pool);
-            });
+            // Pets. A full pet lasts 200 correct answers and earns about 40 points in that time; a treat (5 points) buys 50 more answers.
+            const PET = {
+                max: 4,
+                energy: 100, // a new pet starts full
+                drain: 5, // energy lost every 10 correct answers
+                treat: 25, // energy a treat gives back
+                chance: 0.2, // chance per correct answer that a pet with energy finds 1 point
+            };
+            const pools = Object.fromEntries(shopButtons.map((button) => [button.dataset.shopItem, JSON.parse(button.dataset.pool)]));
+            const buttonFor = (id) => shopButtons.find((button) => button.dataset.shopItem === id);
 
-            const shopOf = (kind) => (state[`${kind}Shop`] ??= []);
-            const spotsOf = (kind) => (state[`${kind}Spots`] ??= []);
-            const takenSpots = () => Object.keys(pools).flatMap(spotsOf);
-
-            const draw = (options, exclude) => {
+            const draw = (options, exclude = []) => {
                 const remaining = options.filter((option) => !exclude.includes(option));
 
-                return remaining[random(0, remaining.length - 1)];
+                return remaining.length ? remaining[random(0, remaining.length - 1)] : options[0];
             };
 
-            // Each special sticker sits at a random spot between the normal stickers, so they're something to find.
-            const drawSpot = () => draw(normalButtons.map((_, index) => index), takenSpots());
+            const shuffle = (items) => {
+                const copy = [...items];
 
-            const renderSpecialShop = () => {
-                // Forget slots that no longer exist, e.g. when a kind is sold fewer at a time than before.
-                Object.keys(pools).forEach((kind) => {
-                    const slots = specialButtons.filter((button) => button.dataset.mathsSpecial === kind).length;
-                    shopOf(kind).length = Math.min(shopOf(kind).length, slots);
-                    spotsOf(kind).length = Math.min(spotsOf(kind).length, slots);
-                });
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = random(0, i);
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
 
-                specialButtons.forEach((button) => {
-                    const kind = button.dataset.mathsSpecial;
-                    const slot = Number(button.dataset.mathsSlot);
-                    const shop = shopOf(kind);
-                    const spots = spotsOf(kind);
+                return copy;
+            };
 
-                    if (!pools[kind].includes(shop[slot])) shop[slot] = draw(pools[kind], shop);
-                    if (normalButtons[spots[slot]] === undefined) spots[slot] = drawSpot();
+            const refill = (id) => {
+                state.shop[id] = draw(pools[id], [state.shop[id]]);
+            };
+
+            const renderShop = () => {
+                state.shop ??= {};
+
+                // The order of the sticker slots is random, so the XL and glitter stickers are something to find.
+                const stickerIds = shopButtons.filter((button) => STICKER_KINDS.includes(button.dataset.kind)).map((button) => button.dataset.shopItem);
+                const orderIsValid = Array.isArray(state.shopOrder)
+                    && state.shopOrder.length === stickerIds.length
+                    && stickerIds.every((id) => state.shopOrder.includes(id));
+
+                if (!orderIsValid) state.shopOrder = shuffle(stickerIds);
+
+                state.shopOrder.forEach((id) => shopStickers.append(buttonFor(id)));
+
+                shopButtons.forEach((button) => {
+                    const id = button.dataset.shopItem;
+
+                    if (!pools[id].includes(state.shop[id])) state.shop[id] = draw(pools[id]);
 
                     const element = button.querySelector('.sticker');
-                    element.textContent = shop[slot];
-                    element.classList.toggle('maths-glitter', kind === 'glitter');
-                    button.dataset.mathsSticker = shop[slot];
-                    normalButtons[spots[slot]].before(button);
+                    element.textContent = state.shop[id];
+                    element.classList.toggle('maths-glitter', button.dataset.kind === 'glitter');
                 });
 
                 save();
@@ -428,11 +553,23 @@
 
             // Points
 
+            // Why an item can't be bought right now, or null when it can.
+            const blockedReason = (button) => {
+                const kind = button.dataset.kind;
+                const price = Number(button.dataset.price);
+
+                if (kind === 'pet' && state.pets.length >= PET.max) return `Je hebt al ${PET.max} huisdieren`;
+                if (kind === 'food' && state.pets.length === 0) return 'Je hebt nog geen huisdier';
+                if (price > state.points) return `Je hebt nog ${price - state.points} 🪙 nodig voor deze`;
+
+                return null;
+            };
+
             const renderPoints = () => {
                 pointsElement.textContent = state.points;
 
-                stickerButtons.forEach((button) => {
-                    button.toggleAttribute('data-poor', Number(button.dataset.price) > state.points);
+                shopButtons.forEach((button) => {
+                    button.toggleAttribute('data-poor', blockedReason(button) !== null);
                 });
             };
 
@@ -451,7 +588,7 @@
                     button.toggleAttribute('data-active', button.dataset.mathsTab === view);
                 });
 
-                selectSticker(null);
+                select(null);
             };
 
             tabButtons.forEach((button) => {
@@ -728,7 +865,9 @@
                     // Milestones give a bonus on top: every 100th correct answer +10, every other 10th +2.
                     const bonus = state.solved % 100 === 0 ? 10 : state.solved % 10 === 0 ? 2 : 0;
 
-                    state.points += reward + bonus;
+                    const petPoints = rewardPets();
+
+                    state.points += reward + bonus + petPoints;
                     save();
                     renderPoints();
 
@@ -798,15 +937,24 @@
 
             let selected = null;
 
-            const selectSticker = (button) => {
+            const HINTS = {
+                pet: 'Tik onderaan op het lege plekje om hem te adopteren!',
+                food: 'Tik op een huisdier om het iets lekkers te geven!',
+            };
+
+            const select = (button) => {
                 selected = button;
+                const kind = button?.dataset.kind;
 
-                stickerButtons.forEach((other) => other.toggleAttribute('data-selected', other === button));
+                shopButtons.forEach((other) => other.toggleAttribute('data-selected', other === button));
 
-                paper.classList.toggle('cursor-crosshair', button !== null);
+                paper.classList.toggle('cursor-crosshair', STICKER_KINDS.includes(kind));
+                petsBar.toggleAttribute('data-feeding', kind === 'food');
                 paperHint.textContent = button
-                    ? 'Tik op het blad om hem te plakken!'
+                    ? (HINTS[kind] ?? 'Tik op het blad om hem te plakken!')
                     : (state.stickers.length === 0 ? 'Kies links een sticker' : '');
+
+                renderPets();
             };
 
             const renderSticker = (sticker, index) => {
@@ -843,14 +991,31 @@
                 };
             };
 
-            stickerButtons.forEach((button) => {
+            // Pays for the selected item and refills its slot. Returns the emoji that was bought.
+            const buy = () => {
+                const button = selected;
+                const id = button.dataset.shopItem;
+                const emoji = state.shop[id];
+
+                state.points -= Number(button.dataset.price);
+                refill(id);
+                renderShop();
+                renderPoints();
+                select(null);
+
+                return emoji;
+            };
+
+            shopButtons.forEach((button) => {
                 button.addEventListener('click', () => {
-                    if (button.hasAttribute('data-poor')) {
-                        paperHint.textContent = `Je hebt nog ${button.dataset.price - state.points} 🪙 nodig voor deze`;
+                    const reason = blockedReason(button);
+
+                    if (reason) {
+                        paperHint.textContent = reason;
                         return;
                     }
 
-                    selectSticker(selected === button ? null : button);
+                    select(selected === button ? null : button);
                 });
             });
 
@@ -858,37 +1023,25 @@
 
             paper.addEventListener('pointerdown', (event) => {
                 // A picked sticker gets bought and stuck where the paper was tapped.
-                if (selected) {
-                    const price = Number(selected.dataset.price);
+                if (selected && STICKER_KINDS.includes(selected.dataset.kind)) {
+                    if (blockedReason(selected)) return;
 
-                    if (price > state.points) return;
-
+                    const kind = selected.dataset.kind;
                     const sticker = {
-                        emoji: selected.dataset.mathsSticker,
                         ...pointOnPaper(event),
                         rotation: random(-15, 15),
+                        ...(kind === 'sticker' ? {} : { kind }),
                     };
 
-                    // A bought special sticker makes room in the shop for a new one, at a new spot, never the same one again right away.
-                    const kind = selected.dataset.mathsSpecial;
-
-                    if (kind) {
-                        const slot = Number(selected.dataset.mathsSlot);
-                        sticker.kind = kind;
-                        shopOf(kind)[slot] = draw(pools[kind], shopOf(kind));
-                        spotsOf(kind)[slot] = drawSpot();
-                        renderSpecialShop();
-                    }
-
-                    state.points -= price;
+                    sticker.emoji = buy();
                     state.stickers.push(sticker);
                     save();
-                    renderPoints();
                     renderSticker(sticker, state.stickers.length - 1);
-                    selectSticker(null);
 
                     return;
                 }
+
+                if (selected) return;
 
                 // Otherwise, a stuck sticker can be dragged to another spot.
                 const element = event.target.closest('.sticker');
@@ -926,12 +1079,166 @@
             paper.addEventListener('pointerup', endDrag);
             paper.addEventListener('pointercancel', endDrag);
 
+            // Pets
+
+            const petCenter = (index) => {
+                const rect = petsBar.children[index].getBoundingClientRect();
+
+                return { x: rect.left + rect.width / 2, y: rect.top };
+            };
+
+            const floatText = (x, y, text) => {
+                const element = document.createElement('span');
+                element.className = 'maths-gift-reward';
+                element.style.fontSize = '1.5rem';
+                element.textContent = text;
+                element.style.left = `${x}px`;
+                element.style.top = `${y}px`;
+                document.body.append(element);
+
+                element.animate([
+                    { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 1 },
+                    { transform: 'translate(-50%, -120%) scale(1.2)', opacity: 1, offset: 0.4 },
+                    { transform: 'translate(-50%, -220%) scale(1)', opacity: 0 },
+                ], { duration: 1100, easing: 'ease-out' }).finished.then(() => element.remove());
+            };
+
+            const hop = (index) => {
+                petsBar.children[index]?.querySelector('.sticker').animate([
+                    { transform: 'translateY(0) scale(1)' },
+                    { transform: 'translateY(-18px) scale(1.1)', offset: 0.4 },
+                    { transform: 'translateY(0) scale(1)' },
+                ], { duration: 450, easing: 'ease-out' });
+            };
+
+            // Built with DOM calls: HTML tags inside this script would confuse the view parser.
+            const renderPets = () => {
+                const adopting = selected?.dataset.kind === 'pet';
+
+                petsBar.replaceChildren();
+                petsBar.classList.toggle('hidden', state.pets.length === 0 && !adopting);
+
+                state.pets.forEach((pet, index) => {
+                    const element = document.createElement('button');
+                    element.type = 'button';
+                    element.className = 'maths-pet';
+                    element.dataset.index = index;
+                    element.toggleAttribute('data-sleeping', pet.energy <= 0);
+                    element.toggleAttribute('data-full', pet.energy >= PET.energy);
+                    element.setAttribute('aria-label', pet.energy <= 0 ? 'Slapend huisdier' : `Huisdier, energie ${pet.energy}`);
+
+                    const emoji = document.createElement('span');
+                    emoji.className = 'sticker';
+                    emoji.textContent = pet.emoji;
+                    element.append(emoji);
+
+                    if (pet.energy <= 0) {
+                        for (let i = 0; i < 2; i++) {
+                            const zzz = document.createElement('span');
+                            zzz.className = 'maths-pet-zzz';
+                            zzz.textContent = '💤';
+                            element.append(zzz);
+                        }
+                    }
+
+                    const bar = document.createElement('div');
+                    bar.className = 'maths-pet-energy';
+                    const fill = document.createElement('div');
+                    fill.style.width = `${Math.max(0, pet.energy) / PET.energy * 100}%`;
+                    bar.append(fill);
+                    element.append(bar);
+
+                    petsBar.append(element);
+                });
+
+                if (adopting) {
+                    const home = document.createElement('button');
+                    home.type = 'button';
+                    home.className = 'maths-pet-home';
+                    home.textContent = '+';
+                    home.setAttribute('aria-label', 'Adopteer');
+                    petsBar.append(home);
+                }
+            };
+
+            petsBar.addEventListener('click', (event) => {
+                // Adopting: the picked pet moves into the empty spot.
+                if (event.target.closest('.maths-pet-home')) {
+                    if (!selected || blockedReason(selected)) return;
+
+                    state.pets.push({ emoji: buy(), energy: PET.energy });
+                    save();
+                    renderPets();
+                    hop(state.pets.length - 1);
+
+                    return;
+                }
+
+                const element = event.target.closest('.maths-pet');
+
+                if (!element) return;
+
+                const index = Number(element.dataset.index);
+                const pet = state.pets[index];
+
+                // Feeding: a treat gives energy back, and wakes a sleeping pet.
+                if (selected?.dataset.kind === 'food') {
+                    if (blockedReason(selected)) return;
+
+                    if (pet.energy >= PET.energy) {
+                        paperHint.textContent = 'Die heeft geen honger!';
+                        return;
+                    }
+
+                    const treat = buy();
+                    pet.energy = Math.min(PET.energy, pet.energy + PET.treat);
+                    save();
+                    renderPets();
+
+                    const { x, y } = petCenter(index);
+                    floatText(x, y, treat);
+                    hop(index);
+
+                    return;
+                }
+
+                // Just a pat: awake pets hop, sleeping ones keep snoring.
+                if (pet.energy > 0) hop(index);
+            });
+
+            // Called for every correct answer: pets with energy may find a point, and they get tired every 10 answers.
+            const rewardPets = () => {
+                const lucky = state.pets
+                    .map((pet, index) => (pet.energy > 0 && Math.random() < PET.chance ? index : null))
+                    .filter((index) => index !== null);
+
+                if (state.solved % 10 === 0) {
+                    state.pets.forEach((pet) => {
+                        pet.energy = Math.max(0, pet.energy - PET.drain);
+                    });
+                }
+
+                renderPets();
+
+                lucky.forEach((index) => {
+                    const { x, y } = petCenter(index);
+                    floatText(x, y, '+1 🪙');
+                    hop(index);
+                });
+
+                return lucky.length;
+            };
+
             // Start
 
-            renderSpecialShop();
+            // Shop state from before the shop had fixed slots.
+            ['xlShop', 'xlSpots', 'glitterShop', 'glitterSpots'].forEach((key) => delete state[key]);
+
+            renderShop();
             renderPoints();
             renderTables();
             renderPaper();
+            renderPets();
             nextQuestion();
             showView(state.view);
 

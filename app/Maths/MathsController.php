@@ -35,8 +35,8 @@ final readonly class MathsController
     {
         return view(
             'maths.view.php',
-            stickers: Sticker::all(),
-            specials: SpecialSticker::all(),
+            stickerItems: ShopItem::stickers(),
+            petItems: ShopItem::pets(),
             state: $this->profile()->mathsState,
             saveUri: uri([self::class, 'save']),
         );
