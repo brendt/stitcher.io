@@ -495,7 +495,7 @@
 
             // Pets. A full pet lasts 200 correct answers and earns about 40 points in that time; a treat (5 points) buys 50 more answers.
             const PET = {
-                max: 4,
+                max: 5,
                 energy: 100, // a new pet starts full
                 drain: 5, // energy lost every 10 correct answers
                 treat: 25, // energy a treat gives back
