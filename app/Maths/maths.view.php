@@ -146,21 +146,6 @@
             animation: maths-wobble 1.2s ease-in-out infinite, maths-glitter 3s linear infinite;
         }
 
-        .maths-gift-tag {
-            position: absolute;
-            top: 0;
-            right: -0.5rem;
-            padding: 0.1rem 0.5rem;
-            border-radius: 9999px;
-            border: 2px solid #fff;
-            background: var(--color-primary);
-            color: #fff;
-            font-size: 0.9rem;
-            font-weight: 900;
-            letter-spacing: 0.05em;
-            rotate: 12deg;
-        }
-
         .maths-gift-reward {
             position: fixed;
             z-index: 60;
@@ -671,13 +656,6 @@
                 gift.dataset.points = GIFTS[kind].points;
                 gift.dataset.kind = kind;
                 gift.setAttribute('aria-label', GIFTS[kind].label);
-
-                if (kind === 'mega') {
-                    const tag = document.createElement('span');
-                    tag.className = 'maths-gift-tag';
-                    tag.textContent = 'MEGA';
-                    gift.append(tag);
-                }
 
                 gift.style.left = `${random(8, 85)}vw`;
                 gift.style.top = `${random(15, 80)}vh`;
