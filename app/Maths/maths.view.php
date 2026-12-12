@@ -12,12 +12,19 @@
     <style>
         /* A sticker is an emoji with a thick white outline and a soft shadow: the stacked drop-shadows draw the outline, the last one lifts it off the page. */
         .sticker {
-            line-height: 1;
-            user-select: none;
-            filter:
+            --sticker-outline:
                 drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
                 drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
                 drop-shadow(2px 5px 4px rgb(0 0 0 / 0.35));
+            line-height: 1;
+            user-select: none;
+            filter: var(--sticker-outline);
+        }
+
+        /* Stickers he can't afford yet are shown in grayscale. */
+        [data-poor] .sticker {
+            filter: grayscale(1) var(--sticker-outline);
+            opacity: 0.7;
         }
 
         @keyframes maths-shake {
@@ -147,7 +154,7 @@
                     type="button"
                     :data-maths-sticker="$sticker->emoji"
                     :data-price="$sticker->price"
-                    class="flex flex-col items-center gap-1 py-3 rounded-2xl bg-white shadow-sm cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:opacity-40 data-[poor]:cursor-not-allowed"
+                    class="flex flex-col items-center gap-1 py-3 rounded-2xl bg-white shadow-sm cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:cursor-not-allowed"
                 >
                     <span class="sticker text-5xl">{{ $sticker->emoji }}</span>
                     <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $sticker->price }}</span>
