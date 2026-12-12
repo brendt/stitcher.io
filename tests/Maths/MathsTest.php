@@ -7,12 +7,14 @@ use App\Support\Authentication\Profile;
 use App\Support\Authentication\Role;
 use App\Support\Authentication\User;
 use Tempest\Auth\Authentication\Authenticator;
+use Tempest\Http\Status;
 use Tempest\Testing\Test;
 use Tempest\Testing\Testers\Database\TestsDatabase;
 use Tempest\Testing\Testers\HasContainer;
 use Tempest\Testing\Testers\Http\TestsHttp;
 
 use function Tempest\Router\uri;
+use function Tempest\Testing\test;
 
 final class MathsTest
 {
@@ -31,6 +33,7 @@ final class MathsTest
     #[Test]
     public function the_maths_trainer_renders(): void
     {
+        $this->database->reset();
         $user = User::create(name: 'Brent', email: 'brent@example.com', role: Role::ADMIN, profile: Profile::create(name: 'Brent'));
         $this->container->get(Authenticator::class)->authenticate($user);
 
@@ -42,9 +45,43 @@ final class MathsTest
             ->assertSee('data-maths-table="10"')
             ->assertSee('data-maths-sticker="🦄"')
             ->assertSee('data-price="40"')
-            ->assertSee('data-maths-xl-slot="2"')
-            ->assertSee('maths-xl-tag')
+            ->assertSee('data-maths-special="xl" data-maths-slot="2"')
+            ->assertSee('data-maths-special="glitter" data-maths-slot="0"')
+            ->assertSee('data-price="150"')
             ->assertSee('id="maths-paper"')
-            ->assertSee("localStorage.getItem(STORAGE) ?? '{}'");
+            ->assertSee('data-maths-save="');
+    }
+
+    #[Test]
+    public function progress_is_saved_on_the_profile(): void
+    {
+        $this->database->reset();
+        $profile = Profile::create(name: 'Brent');
+        $user = User::create(name: 'Brent', email: 'brent@example.com', role: Role::ADMIN, profile: $profile);
+        $this->container->get(Authenticator::class)->authenticate($user);
+
+        $this->http
+            ->post('/wiskunde/state', body: ['points' => 12, 'stickers' => [['emoji' => '🦄', 'kind' => 'glitter']]])
+            ->assertOk();
+
+        $state = json_decode(Profile::get($profile->id)->mathsState, associative: true);
+
+        test($state['points'])->is(12);
+        test($state['stickers'][0]['emoji'])->is('🦄');
+    }
+
+    #[Test]
+    public function an_empty_state_is_not_saved(): void
+    {
+        $this->database->reset();
+        $profile = Profile::create(name: 'Brent');
+        $user = User::create(name: 'Brent', email: 'brent@example.com', role: Role::ADMIN, profile: $profile);
+        $this->container->get(Authenticator::class)->authenticate($user);
+
+        $this->http
+            ->post('/wiskunde/state', body: [])
+            ->assertStatus(Status::BAD_REQUEST);
+
+        test(Profile::get($profile->id)->mathsState)->isNull();
     }
 }

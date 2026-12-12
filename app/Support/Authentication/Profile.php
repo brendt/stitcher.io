@@ -18,6 +18,9 @@ final class Profile
     // The todo workspace that was opened last, so that it's opened again next time
     public ?int $latestWorkspaceId = null;
 
+    // The maths trainer's progress, as the JSON the page works with: points, chosen tables, stickers and the shop
+    public ?string $mathsState = null;
+
     /** @var \App\Support\Authentication\User[] */
     public array $users = [];
 }

@@ -49,20 +49,14 @@
             scrollbar-width: thin;
         }
 
-        /* XL stickers stand out in the shop with a golden card and an "XL" tag. */
-        .maths-xl {
-            background: linear-gradient(160deg, #fffbeb, #fde68a);
-            box-shadow: 0 0 0 2px #f59e0b inset, 0 2px 6px rgb(245 158 11 / 0.35);
-        }
-
-        .maths-xl-tag {
+        /* Special stickers stand out in the shop with their own card and a tag. */
+        .maths-special-tag {
             position: absolute;
             top: -0.25rem;
             right: -0.25rem;
             padding: 0.125rem 0.5rem;
             border-radius: 9999px;
             border: 2px solid #fff;
-            background: linear-gradient(135deg, #f59e0b, #fe2977);
             color: #fff;
             font-size: 0.8rem;
             font-weight: 900;
@@ -71,10 +65,63 @@
             box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
         }
 
-        [data-poor] .maths-xl-tag { filter: grayscale(1); }
+        [data-poor] .maths-special-tag { filter: grayscale(1); }
+
+        .maths-special-xl {
+            background: linear-gradient(160deg, #fffbeb, #fde68a);
+            box-shadow: 0 0 0 2px #f59e0b inset, 0 2px 6px rgb(245 158 11 / 0.35);
+        }
+
+        .maths-special-xl .maths-special-tag { background: linear-gradient(135deg, #f59e0b, #fe2977); }
+        .maths-special-xl .sticker { font-size: 3.75rem; }
 
         /* On the paper, XL stickers are about twice the size of normal ones. */
         .maths-sticker-xl { font-size: clamp(7rem, 16vw, 11rem); }
+
+        /* Glitter: a holographic card in the shop, and stickers whose colours shift while sparkles twinkle around them. */
+        .maths-special-glitter {
+            background: linear-gradient(120deg, #fce7f3, #e0e7ff, #ccfbf1, #fef9c3, #fce7f3);
+            background-size: 300% 300%;
+            animation: maths-holo 6s linear infinite;
+            box-shadow: 0 0 0 2px #c084fc inset, 0 2px 8px rgb(192 132 252 / 0.45);
+        }
+
+        .maths-special-glitter .maths-special-tag { background: linear-gradient(90deg, #f472b6, #a78bfa, #38bdf8, #34d399, #facc15); }
+
+        @keyframes maths-holo {
+            from { background-position: 0% 50%; }
+            to { background-position: 300% 50%; }
+        }
+
+        .maths-glitter { animation: maths-glitter 3s linear infinite; }
+
+        @keyframes maths-glitter {
+            0% { filter: hue-rotate(0deg) saturate(1.5) brightness(1.1) var(--sticker-outline); }
+            50% { filter: hue-rotate(180deg) saturate(1.9) brightness(1.3) var(--sticker-outline); }
+            100% { filter: hue-rotate(360deg) saturate(1.5) brightness(1.1) var(--sticker-outline); }
+        }
+
+        .maths-glitter::before,
+        .maths-glitter::after {
+            content: '✨';
+            position: absolute;
+            font-size: 0.35em;
+            animation: maths-twinkle 1.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .maths-glitter::before { top: -0.15em; right: -0.2em; }
+        .maths-glitter::after { bottom: -0.05em; left: -0.2em; animation-delay: 0.8s; }
+
+        @keyframes maths-twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.1) rotate(25deg); }
+        }
+
+        /* Stickers that can't be bought yet don't sparkle. */
+        [data-poor] .maths-glitter { animation: none; }
+        [data-poor] .maths-glitter::before,
+        [data-poor] .maths-glitter::after { display: none; }
 
         .maths-paper {
             background-color: #fff;
@@ -122,7 +169,12 @@
         .maths-party-hint { font-size: 1.25rem; font-weight: 700; color: rgb(255 255 255 / 0.85); opacity: 0; transition: opacity 0.3s; }
     </style>
 </head>
-<body class="h-full antialiased text-gray-900 select-none touch-manipulation">
+{{-- The progress lives on the profile: the page starts from what was saved there, and sends every change back. --}}
+<body
+    class="h-full antialiased text-gray-900 select-none touch-manipulation"
+    :data-maths-state="$state"
+    :data-maths-save="$saveUri"
+>
     <div class="h-full flex flex-col">
         {{-- One bar holds the menu, the tables to practise and the points. It is always visible, so switching between sums and the sticker paper is possible at any time. --}}
         <div class="px-4 pt-4" style="padding-top: max(16px, env(safe-area-inset-top))">
@@ -176,20 +228,24 @@
         {{-- Sticker paper: stickers to buy on the left, the paper on the right. Tap a sticker to pick it, then tap the paper to stick it. Stuck stickers can be dragged around. --}}
         <main id="maths-paper-view" class="hidden flex-1 min-h-0 gap-4 p-4" style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
             <aside class="maths-sticker-list w-36 shrink-0 overflow-y-auto flex flex-col gap-3">
-                {{-- XL slots are filled by the script from the pool and moved to a random spot in the column, as the shop's XL stickers are kept per device. --}}
-                <button
-                    :foreach="$xlSlots as $slot"
-                    type="button"
-                    data-maths-sticker=""
-                    :data-maths-xl-slot="(string) $slot"
-                    :data-xl-pool="$xlPool"
-                    :data-price="$xlPrice"
-                    class="maths-xl relative flex flex-col items-center gap-1 px-4 py-3 rounded-2xl cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:cursor-not-allowed"
-                >
-                    <span class="maths-xl-tag">XL</span>
-                    <span class="sticker text-6xl"></span>
-                    <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $xlPrice }}</span>
-                </button>
+                {{-- Special slots are filled by the script from their pool and moved to a random spot in the column. --}}
+                <x-template :foreach="$specials as $special">
+                    <button
+                        :foreach="$special->slotNumbers() as $slot"
+                        type="button"
+                        data-maths-sticker=""
+                        :data-maths-special="$special->kind"
+                        :data-maths-slot="(string) $slot"
+                        :data-pool="$special->poolJson()"
+                        :data-price="$special->price"
+                        :class="'maths-special-' . $special->kind"
+                        class="maths-special relative flex flex-col items-center gap-1 px-4 py-3 rounded-2xl cursor-pointer transition border-4 border-transparent data-selected:border-primary data-[poor]:cursor-not-allowed"
+                    >
+                        <span class="maths-special-tag">{{ $special->tag }}</span>
+                        <span class="sticker relative inline-block text-5xl"></span>
+                        <span class="font-mono text-sm font-bold text-gray-600">🪙 {{ $special->price }}</span>
+                    </button>
+                </x-template>
                 <button
                     :foreach="$stickers as $sticker"
                     type="button"
@@ -212,17 +268,63 @@
     <script>
         (() => {
             const STORAGE = 'maths.state';
-            const DEFAULT_STATE = { points: 0, tables: [2, 3, 4, 5, 10], stickers: [], view: 'exercise', solved: 0, xlShop: [], xlSpots: [] };
+            const DEFAULT_STATE = { points: 0, tables: [2, 3, 4, 5, 10], stickers: [], view: 'exercise', solved: 0 };
 
-            let state;
+            const SAVE_URL = document.body.dataset.mathsSave;
 
-            try {
-                state = { ...DEFAULT_STATE, ...JSON.parse(localStorage.getItem(STORAGE) ?? '{}') };
-            } catch {
-                state = { ...DEFAULT_STATE };
-            }
+            const parse = (json) => {
+                try {
+                    return JSON.parse(json ?? '');
+                } catch {
+                    return null;
+                }
+            };
 
-            const save = () => localStorage.setItem(STORAGE, JSON.stringify(state));
+            // Progress used to be kept in this browser only; it's carried over to the profile the first time.
+            const serverState = parse(document.body.dataset.mathsState);
+            const legacyState = serverState ? null : parse(localStorage.getItem(STORAGE));
+
+            const state = { ...DEFAULT_STATE, ...(serverState ?? legacyState ?? {}) };
+
+            // Saving is debounced, and skipped when nothing changed since the last successful save.
+            let savedJson = serverState ? JSON.stringify(state) : null;
+            let saveTimer = null;
+
+            const flush = () => {
+                clearTimeout(saveTimer);
+                saveTimer = null;
+
+                const json = JSON.stringify(state);
+
+                if (json === savedJson) return;
+
+                fetch(SAVE_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: json,
+                    keepalive: true,
+                }).then((response) => {
+                    if (!response.ok) throw new Error(`Saving failed: ${response.status}`);
+
+                    savedJson = json;
+
+                    if (legacyState) localStorage.removeItem(STORAGE);
+                }).catch(() => {
+                    // Try again in a bit, e.g. when the connection dropped.
+                    saveTimer ??= setTimeout(flush, 5000);
+                });
+            };
+
+            const save = () => {
+                clearTimeout(saveTimer);
+                saveTimer = setTimeout(flush, 500);
+            };
+
+            // Don't lose the last change when the tab is closed or put away.
+            addEventListener('pagehide', flush);
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') flush();
+            });
 
             const pointsElement = document.getElementById('maths-points');
             const exerciseView = document.getElementById('maths-exercise');
@@ -239,39 +341,45 @@
 
             const random = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
-            // XL shop: a few rare stickers at a time, replaced one by one as they're bought.
+            // Special stickers (XL, glitter): a few of each kind at a time, replaced one by one as they're bought.
+            // Their stickers are kept in state.<kind>Shop and their spots in the column in state.<kind>Spots.
 
-            const xlButtons = [...document.querySelectorAll('[data-maths-xl-slot]')];
-            const xlPool = JSON.parse(xlButtons[0].dataset.xlPool);
+            const specialButtons = [...document.querySelectorAll('[data-maths-special]')];
+            const normalButtons = [...document.querySelectorAll('[data-maths-sticker]:not([data-maths-special])')];
+            const pools = {};
 
-            const drawXl = (exclude) => {
-                const options = xlPool.filter((emoji) => !exclude.includes(emoji));
+            specialButtons.forEach((button) => {
+                pools[button.dataset.mathsSpecial] ??= JSON.parse(button.dataset.pool);
+            });
 
-                return options[random(0, options.length - 1)];
+            const shopOf = (kind) => (state[`${kind}Shop`] ??= []);
+            const spotsOf = (kind) => (state[`${kind}Spots`] ??= []);
+            const takenSpots = () => Object.keys(pools).flatMap(spotsOf);
+
+            const draw = (options, exclude) => {
+                const remaining = options.filter((option) => !exclude.includes(option));
+
+                return remaining[random(0, remaining.length - 1)];
             };
 
-            // Each XL sticker sits at a random spot between the normal stickers, so they're something to find.
-            const normalButtons = [...document.querySelectorAll('[data-maths-sticker]:not([data-maths-xl-slot])')];
+            // Each special sticker sits at a random spot between the normal stickers, so they're something to find.
+            const drawSpot = () => draw(normalButtons.map((_, index) => index), takenSpots());
 
-            const drawSpot = (exclude) => {
-                const options = normalButtons.map((_, index) => index).filter((index) => !exclude.includes(index));
+            const renderSpecialShop = () => {
+                specialButtons.forEach((button) => {
+                    const kind = button.dataset.mathsSpecial;
+                    const slot = Number(button.dataset.mathsSlot);
+                    const shop = shopOf(kind);
+                    const spots = spotsOf(kind);
 
-                return options[random(0, options.length - 1)];
-            };
+                    if (!pools[kind].includes(shop[slot])) shop[slot] = draw(pools[kind], shop);
+                    if (normalButtons[spots[slot]] === undefined) spots[slot] = drawSpot();
 
-            const renderXlShop = () => {
-                xlButtons.forEach((button, slot) => {
-                    if (!xlPool.includes(state.xlShop[slot])) {
-                        state.xlShop[slot] = drawXl(state.xlShop);
-                    }
-
-                    if (normalButtons[state.xlSpots[slot]] === undefined) {
-                        state.xlSpots[slot] = drawSpot(state.xlSpots);
-                    }
-
-                    button.dataset.mathsSticker = state.xlShop[slot];
-                    button.querySelector('.sticker').textContent = state.xlShop[slot];
-                    normalButtons[state.xlSpots[slot]].before(button);
+                    const element = button.querySelector('.sticker');
+                    element.textContent = shop[slot];
+                    element.classList.toggle('maths-glitter', kind === 'glitter');
+                    button.dataset.mathsSticker = shop[slot];
+                    normalButtons[spots[slot]].before(button);
                 });
 
                 save();
@@ -562,9 +670,14 @@
 
             const renderSticker = (sticker, index) => {
                 const element = document.createElement('span');
-                element.className = sticker.xl
-                    ? 'sticker maths-sticker-xl absolute cursor-grab'
-                    : 'sticker absolute text-6xl sm:text-7xl cursor-grab';
+                // Stickers bought before kinds existed only had `xl: true`.
+                const kind = sticker.kind ?? (sticker.xl ? 'xl' : null);
+
+                element.className = [
+                    'sticker absolute cursor-grab',
+                    kind === 'xl' ? 'maths-sticker-xl' : 'text-6xl sm:text-7xl',
+                    kind === 'glitter' ? 'maths-glitter' : '',
+                ].join(' ');
                 element.textContent = sticker.emoji;
                 element.dataset.index = index;
                 element.style.left = `${sticker.x}%`;
@@ -615,13 +728,15 @@
                         rotation: random(-15, 15),
                     };
 
-                    // A bought XL sticker makes room in the shop for a new one, never the same one again right away.
-                    if (selected.dataset.mathsXlSlot !== undefined) {
-                        const slot = Number(selected.dataset.mathsXlSlot);
-                        sticker.xl = true;
-                        state.xlShop[slot] = drawXl(state.xlShop);
-                        state.xlSpots[slot] = drawSpot(state.xlSpots);
-                        renderXlShop();
+                    // A bought special sticker makes room in the shop for a new one, at a new spot, never the same one again right away.
+                    const kind = selected.dataset.mathsSpecial;
+
+                    if (kind) {
+                        const slot = Number(selected.dataset.mathsSlot);
+                        sticker.kind = kind;
+                        shopOf(kind)[slot] = draw(pools[kind], shopOf(kind));
+                        spotsOf(kind)[slot] = drawSpot();
+                        renderSpecialShop();
                     }
 
                     state.points -= price;
@@ -672,7 +787,7 @@
 
             // Start
 
-            renderXlShop();
+            renderSpecialShop();
             renderPoints();
             renderTables();
             renderPaper();
