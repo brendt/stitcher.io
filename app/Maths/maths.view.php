@@ -500,12 +500,12 @@
 
             const STICKER_KINDS = ['sticker', 'xl', 'glitter'];
 
-            // Pets. Energy goes in steps: a full pet lasts 120 correct answers and finds about 24 points in that time;
+            // Pets. Energy goes in steps: a full pet lasts about 120 correct answers and finds about 24 points in that time;
             // a treat (5 points) gives 2 steps, so 60 more answers and about 12 points.
             const PET = {
                 max: 5,
                 steps: 4, // energy steps of a full pet; a new pet starts full
-                tiredEvery: 30, // correct answers per lost step
+                tiredEvery: [25, 35], // correct answers per lost step: a random number in this range, drawn per pet and per step
                 treat: 2, // steps a treat gives back
                 chance: 0.2, // chance per correct answer that a pet with energy finds 1 point
             };
@@ -1177,7 +1177,7 @@
                 if (event.target.closest('.maths-pet-home')) {
                     if (!selected || blockedReason(selected)) return;
 
-                    state.pets.push({ emoji: buy(), steps: PET.steps });
+                    state.pets.push({ emoji: buy(), steps: PET.steps, tiredIn: tiredIn() });
                     save();
                     renderPets();
                     hop(state.pets.length - 1);
@@ -1217,17 +1217,25 @@
                 if (pet.steps > 0) hop(index);
             });
 
+            const tiredIn = () => random(...PET.tiredEvery);
+
             // Called for every correct answer: pets with energy may find a point, and they lose a step every so many answers.
+            // Each pet counts down on its own, so they don't all get tired at the same moment.
             const rewardPets = () => {
                 const lucky = state.pets
                     .map((pet, index) => (pet.steps > 0 && Math.random() < PET.chance ? index : null))
                     .filter((index) => index !== null);
 
-                if (state.solved % PET.tiredEvery === 0) {
-                    state.pets.forEach((pet) => {
-                        pet.steps = Math.max(0, pet.steps - 1);
-                    });
-                }
+                state.pets.forEach((pet) => {
+                    if (pet.steps <= 0) return;
+
+                    pet.tiredIn = (pet.tiredIn ?? tiredIn()) - 1;
+
+                    if (pet.tiredIn > 0) return;
+
+                    pet.steps -= 1;
+                    pet.tiredIn = tiredIn();
+                });
 
                 renderPets();
 
@@ -1249,6 +1257,7 @@
             state.pets.forEach((pet) => {
                 if (pet.steps === undefined) pet.steps = Math.ceil(Math.max(0, pet.energy ?? 100) / (100 / PET.steps));
                 delete pet.energy;
+                pet.tiredIn ??= tiredIn();
             });
 
             renderShop();
