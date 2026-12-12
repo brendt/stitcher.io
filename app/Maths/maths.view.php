@@ -224,12 +224,10 @@
         .maths-pet-energy > span:last-child { border-radius: 2px 9999px 9999px 2px; }
         .maths-pet-energy > span[data-on] { background: #3b82f6; }
 
-        /* A pet without energy falls asleep: tipped over, faded, with Z's floating up. */
+        /* A pet without energy falls asleep: it stays upright but loses its colour and stops moving, with Z's floating up. */
         .maths-pet[data-sleeping] .sticker {
             animation: none;
-            rotate: -80deg;
-            translate: 0 0.4rem;
-            filter: grayscale(0.6) brightness(0.9) var(--sticker-outline);
+            filter: grayscale(1) var(--sticker-outline);
         }
 
         .maths-pet-zzz {
