@@ -52,7 +52,7 @@ final readonly class ShopItem
     {
         return [
             new self('pet', 'pet', 60, ['🐕', '🐈', '🐇', '🐹', '🐢', '🦔', '🐿️', '🐁', '🦜', '🐧', '🦆', '🐖'], 'Huisdier'),
-            new self('food', 'food', 5, ['🦴']),
+            new self('food', 'food', 10, ['🦴']),
         ];
     }
 
