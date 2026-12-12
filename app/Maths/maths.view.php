@@ -45,8 +45,9 @@
 <body class="h-full antialiased text-gray-900 select-none touch-manipulation">
     <div class="h-full flex flex-col">
         {{-- One bar holds the menu, the tables to practise and the points. It is always visible, so switching between sums and the sticker paper is possible at any time. --}}
-        <header class="flex flex-wrap items-center justify-between gap-3 px-4 pt-4" style="padding-top: max(16px, env(safe-area-inset-top))">
-            <nav class="flex gap-2 bg-white rounded-2xl p-1.5 shadow-sm">
+        <div class="px-4 pt-4" style="padding-top: max(16px, env(safe-area-inset-top))">
+        <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-white rounded-2xl p-1.5 shadow-sm">
+            <nav class="flex gap-1">
                 <button
                     type="button"
                     data-maths-tab="exercise"
@@ -58,7 +59,7 @@
                     class="px-4 py-2 rounded-xl font-bold text-lg cursor-pointer transition-colors text-gray-500 data-active:bg-gray-900 data-active:text-white"
                 >🖼️ Stickers</button>
             </nav>
-            <div class="flex flex-wrap justify-center gap-1.5 bg-white rounded-2xl p-1.5 shadow-sm">
+            <div class="flex flex-wrap justify-center gap-1.5 py-1">
                 <button
                     :foreach="range(2, 10) as $table"
                     type="button"
@@ -70,11 +71,12 @@
                     <span class="hidden group-data-active/table:flex absolute -top-1.5 -right-1.5 w-5 h-5 items-center justify-center rounded-full bg-green-500 border-2 border-white text-white text-[10px] no-underline">✓</span>
                 </button>
             </div>
-            <div class="flex items-center gap-2 bg-white rounded-2xl px-4 py-2 shadow-sm">
+            <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-100">
                 <span class="text-2xl">🪙</span>
                 <span id="maths-points" class="font-mono text-2xl font-bold tabular-nums">0</span>
             </div>
         </header>
+        </div>
 
         {{-- Exercise view: one sum in the middle, answered with the keyboard. --}}
         <main id="maths-exercise" class="flex-1 min-h-0 flex flex-col items-center gap-6 px-4 py-6 overflow-y-auto">
