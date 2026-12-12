@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en" class="h-dvh bg-amber-50">
+<html lang="nl" class="h-dvh bg-amber-50">
 <head>
-    <title>Maths | stitcher.io</title>
+    <title>Rekenen | stitcher.io</title>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
     <meta name="theme-color" content="#fffbeb">
@@ -52,7 +52,7 @@
                     type="button"
                     data-maths-tab="exercise"
                     class="px-4 py-2 rounded-xl font-bold text-lg cursor-pointer transition-colors text-gray-500 data-active:bg-gray-900 data-active:text-white"
-                >✏️ Sums</button>
+                >✏️ Sommen</button>
                 <button
                     type="button"
                     data-maths-tab="paper"
@@ -304,8 +304,8 @@
 
                 paper.classList.toggle('cursor-crosshair', button !== null);
                 paperHint.textContent = button
-                    ? 'Tap on the paper to stick it!'
-                    : (state.stickers.length === 0 ? 'Pick a sticker on the left' : '');
+                    ? 'Tik op het blad om hem te plakken!'
+                    : (state.stickers.length === 0 ? 'Kies links een sticker' : '');
             };
 
             const renderSticker = (sticker, index) => {
@@ -338,7 +338,7 @@
             stickerButtons.forEach((button) => {
                 button.addEventListener('click', () => {
                     if (button.hasAttribute('data-poor')) {
-                        paperHint.textContent = `You need ${button.dataset.price - state.points} more 🪙 for this one`;
+                        paperHint.textContent = `Je hebt nog ${button.dataset.price - state.points} 🪙 nodig voor deze`;
                         return;
                     }
 
