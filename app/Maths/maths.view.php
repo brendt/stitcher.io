@@ -35,6 +35,13 @@
 
         .maths-float { animation: maths-float 0.9s ease-out forwards; }
 
+        /* Room for the scrollbar next to the stickers: overlay scrollbars (macOS) ignore scrollbar-gutter, so padding keeps them apart. */
+        .maths-sticker-list {
+            padding-right: 1rem;
+            scrollbar-gutter: stable;
+            scrollbar-width: thin;
+        }
+
         .maths-paper {
             background-color: #fff;
             background-image: radial-gradient(rgb(0 0 0 / 0.08) 1.5px, transparent 1.5px);
@@ -134,7 +141,7 @@
 
         {{-- Sticker paper: stickers to buy on the left, the paper on the right. Tap a sticker to pick it, then tap the paper to stick it. Stuck stickers can be dragged around. --}}
         <main id="maths-paper-view" class="hidden flex-1 min-h-0 gap-4 p-4" style="padding-bottom: max(16px, env(safe-area-inset-bottom))">
-            <aside class="w-28 shrink-0 overflow-y-auto flex flex-col gap-3 pr-1">
+            <aside class="maths-sticker-list w-32 shrink-0 overflow-y-auto flex flex-col gap-3">
                 <button
                     :foreach="$stickers as $sticker"
                     type="button"
